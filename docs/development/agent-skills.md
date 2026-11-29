@@ -1,16 +1,12 @@
 # Agent Skills Ecosystem
 
-Vazhi maintains a shared, version-controlled set of 18 project-level Agent Skills in `.agents/skills/` compatible with both OpenAI Codex and Google Antigravity IDE. The ecosystem encodes Vazhi's architecture, elderly-first accessibility, voice boundaries, safety/privacy rules, and verification discipline alongside vetted third-party engineering references.
+Vazhi maintains 18 version-controlled project skills in `.agents/skills/` for use by Codex and Antigravity. The files encode architecture, accessibility, voice boundaries, safety/privacy and verification alongside third-party engineering references. Live discovery and activation require separate verification.
 
 ## Governance and Precedence
 
 All agents follow the governance hierarchy in [AGENTS.md](../../AGENTS.md):
 
-1. User-approved project decisions and specifications.
-2. Mandatory project-wide `AGENTS.md` instructions.
-3. Custom Vazhi skills (`vazhi-*`).
-4. Third-party skill recommendations.
-5. General coding-agent preferences.
+Apply the [instruction hierarchy](../../AGENTS.md#governance-hierarchy). The [Iteration 1 plan and governance](iteration-1/iteration-1-plan.md) and applicable approved work-item plans sit above skill recommendations. Keep the task-to-skill mapping in `AGENTS.md` as the controlling list.
 
 Third-party skills provide patterns and checklists only; they never override Vazhi's approved stack, Clean Architecture boundaries, guide-only safety limits, or LLD approval gates.
 
@@ -20,12 +16,12 @@ Third-party skills provide patterns and checklists only; they never override Vaz
 
 | Skill | Version | Path | Purpose |
 | --- | --- | --- | --- |
-| `vazhi-architecture` | `1.0.0` | `.agents/skills/vazhi-architecture/` | HLD/LLD-01, module-first Clean Architecture, inward deps, `public.py`/`index.ts`, backend-authoritative state |
-| `vazhi-development-workflow` | `1.0.0` | `.agents/skills/vazhi-development-workflow/` | Requirements -> LLD -> User approval -> TDD/implementation -> verification -> acceptance |
+| `vazhi-architecture` | `1.1.0` | `.agents/skills/vazhi-architecture/` | HLD/LLD-01, public boundaries, state ownership and material architecture change approval |
+| `vazhi-development-workflow` | `1.1.0` | `.agents/skills/vazhi-development-workflow/` | Item eligibility, written plans, explicit approval, verification and acceptance |
 | `vazhi-accessible-ui` | `1.0.0` | `.agents/skills/vazhi-accessible-ui/` | Elderly (60+) UI: >=22px text, >=56px buttons, 80px mic, high contrast, one primary action, WCAG 2.2 AA |
 | `vazhi-voice-interaction` | `1.0.0` | `.agents/skills/vazhi-voice-interaction/` | Host Wispr Flow (no SDK), explicit submit, typed fallback, browser TTS, audio coordination |
 | `vazhi-safety-privacy` | `1.0.0` | `.agents/skills/vazhi-safety-privacy/` | Guide-only real Gmail/Maps, no simulated UIs, no OTP/email/raw audio storage, key-free startup |
-| `vazhi-code-review` | `1.0.0` | `.agents/skills/vazhi-code-review/` | 13-dimension review checklist, Critical/High/Medium/Low severity classification, execution-backed acceptance |
+| `vazhi-code-review` | `1.1.0` | `.agents/skills/vazhi-code-review/` | Approved plan checks, traceability, deviation detection and independent verification |
 
 ### Vendored External Skills (12)
 
@@ -74,8 +70,7 @@ Exact upstream repositories, paths, commit SHAs, licenses, supporting files, and
 
 ## Tool Compatibility
 
-- **OpenAI Codex:** Reads root `AGENTS.md` automatically and discovers Agent Skills under `.agents/skills/*/SKILL.md` using progressive disclosure (frontmatter `name` and `description` loaded first; full `SKILL.md` loaded on activation or explicit read).
-- **Google Antigravity IDE:** Discovers root `AGENTS.md` as workspace instructions and scans `.agents/skills/*/SKILL.md` as project-level workspace skills with progressive disclosure, without requiring duplicate rule sets or global IDE edits.
+- **Codex and Antigravity:** The shared configuration uses root `AGENTS.md` and per-skill `SKILL.md` files. Verify actual workspace instruction and skill activation behavior in a fresh session of each IDE. If discovery or automatic activation is unavailable, explicitly read `AGENTS.md` and the task-specific skill files.
 
 ## Mandatory Task-to-Skill Mapping
 
@@ -131,4 +126,4 @@ Automatic skill updates are disabled (`"auto_update": false` in [`.agents/skills
 - `web-design-guidelines` has no explicit `LICENSE` file or frontmatter license field in its pinned upstream commit (`vercel-labs/agent-skills`).
 - `react-best-practices` carries `name: vercel-react-best-practices` in `SKILL.md` frontmatter while residing in `.agents/skills/react-best-practices/`, and includes Next.js/SWR rules that do not apply to Vazhi's static Vite + TanStack Query frontend.
 - `verification-loop` and `docker-patterns` mention ECC-specific conventions (`/verify`, `pyright`, `PostToolUse` hooks, ECC plugin harness) that are superseded by `AGENTS.md` and [quality gates](../testing/quality-gates.md).
-- Antigravity IDE live runtime skill discovery cannot be directly exercised from a CLI-only validation check and requires manual verification inside the Antigravity UI.
+- Dedicated live discovery and activation verification in both IDEs remains open. See the [prerequisite findings](../decisions/open-decisions-and-risks.md#iteration-1-prerequisite-findings) for the React naming mismatch and the Web Design Guidelines redistribution concern.

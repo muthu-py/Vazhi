@@ -16,6 +16,20 @@
 | Accessibility conformance | Smoke coverage does not establish product conformance | Manual keyboard/zoom, screen reader, device and representative-user testing |
 | Screen observation | Browser restrictions, window selection and private contents can limit reliable evidence | Consent and revocation design, supported device tests and uncertainty handling |
 | PDF widgets | Some interactive content is absent from the export | Original widget or a new export if an omitted item becomes material |
-| Container startup | Compose runtime depends on a Docker Engine and registry access | Run Compose build/start and E2E on a Docker-enabled environment or CI |
+| Container rebuild | Owner verified working Docker and prior independent results report Compose/Nginx passing. A fresh rebuild remains unverified. | Run a clean rebuild and runtime checks on a Docker-enabled environment or CI |
+
+## Iteration 1 prerequisite findings
+
+| Finding | Severity | Status and verification gate |
+| --- | --- | --- |
+| Web Design Guidelines redistribution | High | The pinned manifest records no explicit upstream license. The local copy has no license file. The owner reports the repository was pushed. Flag before further redistribution of that material. Record verified permission and attribution or an owner-approved remedy. |
+| Vazhi repository license | Medium | No root license selected. Requires a separate owner decision. |
+| Live Codex workspace discovery and activation | Medium | The current session exposes skill metadata and files can be read. A clean-workspace discovery and automatic activation check is NOT TESTED. Verify in a fresh Codex session and record observed behavior. |
+| Live Antigravity workspace discovery and activation | Medium | NOT TESTED. Verify project instructions and skill discovery/activation in Antigravity with the same workspace. |
+| React skill name compatibility | Low | Directory `react-best-practices` differs from frontmatter `vercel-react-best-practices`. Test both IDEs. Use the existing mapped file path when automatic activation is unavailable. |
+| Remote GitHub Actions | Medium | Owner-confirmed push does not supply Actions evidence. Review a real run before deployment acceptance. |
+| Fresh Docker build and startup | Medium | Owner and prior validation evidence cover Docker operation. Run a clean build, health checks and E2E through Nginx before deployment acceptance. |
+| Current online dependency and image scans | Medium | Verify npm and Python dependencies and built images against current advisories before deployment acceptance. Prior npm evidence is historical. |
+| Stale Iteration 0 Docker/Git status | Low | Reconciled in the [Iteration 0 report](../development/iteration-0-report.md). The original environment limitation and later owner/independent evidence are recorded separately. |
 
 See the [decision register](decision-register.md), [manual test strategy](../testing/manual-testing-strategy.md) and [Iteration 0 report](../development/iteration-0-report.md).

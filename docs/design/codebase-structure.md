@@ -2,9 +2,9 @@
 
 LLD-01 organizes a GitHub monorepo with separately installable applications. Frontend and backend each own dependency resolution, tests and image builds. The root owns integration, engineering documentation and repo automation.
 
-## Actual physical scaffold
+## Iteration 0 physical scaffold
 
-The tree lists project files and excludes installed packages and generated output.
+This snapshot lists the original Iteration 0 scaffold and excludes installed packages and generated output. The subsequent project skills are indexed in [agent skills](../development/agent-skills.md), and the [Iteration 1 planning and governance docs](../development/iteration-1/iteration-1-plan.md) extend the documentation baseline.
 
 ```text
 vazhi/

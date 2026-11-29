@@ -42,3 +42,22 @@ The pasted engineering brief controls Iteration 0. The attached `vazhipdfexport.
 - **LLD approval.** Page 357 labels LLD-01 as awaiting approval. The pasted brief explicitly establishes it as the accepted foundation baseline for this work.
 
 See the [decision register](decision-register.md) and [requirements traceability](../requirements/requirements-traceability.md).
+
+## Iteration 1 planning references
+
+The pasted Iteration 1 governance prompt controls the scope of the repository changes and records owner approval of IP-06. It authorizes the master plan and governance only. The two exported conversations provide reference and historical evidence. Page numbers refer to physical PDF pages.
+
+| Reference | Pages | Evidence |
+| --- | --- | --- |
+| `vazhi_ValidateIteration0-1plan.pdf` | 6–34, 40–43 | PS-01 skill selection/governance, installed inventory, static checks, licensing and live discovery findings |
+| Same validation/planning export | 36–43 | Owner statements on Docker and GitHub push, independent check summaries, separation of fresh rebuild/remote CI/scans from prior checks |
+| Same validation/planning export | 44–58 | Iteration 1 product scope and exclusion boundaries |
+| Same validation/planning export | 59–84 | IP-02 and IP-03 dependency model, item order, milestones and progress |
+| Same validation/planning export | 85–102 | IP-04 test strategy, quality targets, host testing and acceptance |
+| Same validation/planning export | 102–106 | Skip fixed assignments, centralize architecture and acceptance, delegate detailed design and propose mandatory written plans |
+| `vazhiite1planeg.pdf` | 1–12 | In-scope and deferred capabilities, use cases, architecture and final roadmap |
+| Same master-plan export | 13–20 | Lifecycle, templates, required skills and governance |
+| Same master-plan export | 21–28 | Tests, accessibility, host voice, privacy and acceptance |
+| Same master-plan export | 29–32 | Zero initial progress, I1-D01–26 and the proposed M06 handoff |
+
+The older export discusses fixed Codex/Antigravity roles as proposals. IP-05 intentionally skips permanent assignments. The master-plan export still shows IP-06 awaiting final approval. The current pasted brief expressly supplies that approval. These sources do not approve any specific module plan. See the [governance setup report](../development/iteration-1/reports/governance-setup-report.md) for checked evidence and remaining limitations.

@@ -29,6 +29,7 @@ Keep Vazhi's codebase aligned with its approved microservice-ready modular monol
 - [State ownership](../../../docs/architecture/state-ownership.md) and [Shared contracts](../../../docs/design/shared-contracts.md)
 - [Codebase structure](../../../docs/design/codebase-structure.md) and [Coding conventions](../../../docs/design/coding-conventions.md)
 - [Approved technology stack](../../../docs/architecture/technology-stack.md) and [Decision register](../../../docs/decisions/decision-register.md)
+- [Iteration 1 roadmap](../../../docs/development/iteration-1/iteration-1-plan.md) and [Progress tracker](../../../docs/development/iteration-1/iteration-1-progress.md)
 
 ## Mandatory Constraints
 
@@ -41,13 +42,14 @@ Keep Vazhi's codebase aligned with its approved microservice-ready modular monol
 5. **Minimal shared contracts & YAGNI:** Keep module-owned types with their contract owner (CT-01–CT-12). Move types to `shared/` only when multiple modules genuinely consume them. Do not create placeholder directories, unused abstractions, or speculative dependencies.
 6. **Repository & adapter selectivity:** Introduce repository ports, DI wiring, or adapter interfaces only where real consumers or approved persistence/provider boundaries justify them.
 7. **Deferred capabilities stay documented:** M12 (`screen_observation`), M13 (`screen_understanding`), M15 (`learning_performance`), PostgreSQL persistence, and generalized AI remain documentation-only until explicitly authorized.
+8. **Baseline and material changes:** Check the approved plan, dependency readiness, public contracts and ownership. A module plan does not amend higher-level design. Trigger [informed approval](../../../docs/development/iteration-1/iteration-1-plan.md#deviation-detection-and-informed-approval) for material changes to architecture, public contracts, state ownership, dependencies or scope.
 
 ## Recommended Practices
 
 - Keep domain models and state-transition rules as pure, testable Python dataclasses/enums and functions.
 - Pass validated workflow/task context explicitly to pure policy modules (M07 Navigation, M09 Step Verification) rather than letting them query repositories or mutate M08 state.
 - Follow the contract pipeline: Python domain models -> Pydantic API schemas -> OpenAPI -> TypeScript API representations.
-- Record any material architectural deviation in a new ADR and [decision-register.md](../../../docs/decisions/decision-register.md) for explicit user approval before coding.
+- Present proposed material deviations with impacts and a compliant alternative. Record explicit approval and update the affected plan, ADR and [decision register](../../../docs/decisions/decision-register.md) before coding. Reassess dependencies, tests and acceptance.
 
 ## Execution Procedure
 

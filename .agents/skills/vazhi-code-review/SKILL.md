@@ -27,16 +27,17 @@ Provide a rigorous, evidence-backed engineering review gate that catches archite
 - [Quality gates](../../../docs/testing/quality-gates.md) and [Test strategy](../../../docs/testing/test-strategy.md)
 - [Module catalogue](../../../docs/architecture/module-catalogue.md) and [Module dependencies](../../../docs/architecture/module-dependencies.md)
 - [System constraints](../../../docs/requirements/system-constraints.md)
+- [Iteration 1 roadmap](../../../docs/development/iteration-1/iteration-1-plan.md), [Progress tracker](../../../docs/development/iteration-1/iteration-1-progress.md) and [Independent validation template](../../../docs/development/iteration-1/validation-report-template.md)
 
 ## Mandatory Constraints
 
-1. **Never approve from code inspection alone:** Require actual execution results from build, lint, typecheck, unit/integration/E2E tests, and runtime checks after the final edit.
+1. **Evidence-backed independent verification:** Require actual results for applicable checks after the final edit. Review against the explicitly approved plan version and its requirement evidence. Use a different reviewer where practical and keep the validation verdict distinct from explicit human acceptance.
 2. **Severity classification:** Classify every finding strictly as **Critical**, **High**, **Medium**, or **Low**:
    - **Critical:** Safety/privacy violation (autonomous external action, OTP/email logging, secret exposure), broken core functionality, unauthorized iteration/deferred feature implementation, or M08 state-authority bypass.
    - **High:** Clean Architecture/module boundary violation, missing user LLD approval, failing/missing tests for critical state transitions or edge cases, WCAG 2.2 AA / NFR-03 regression, or unverified claim reported as passed.
    - **Medium:** Moderate maintainability/DRY/SRP issue, incomplete error handling on non-critical path, missing doc/traceability update, or minor test gap.
    - **Low:** Minor naming, style, or non-blocking documentation clarity improvement.
-3. **Actual vs. claimed status:** Cross-check code, tests, docs, and traceability claims against observed file contents and executed command outputs. Report unrun checks as `NOT TESTED` or `BLOCKED`.
+3. **Actual vs. claimed status:** Cross-check files, approved plans, requirements, tests, reports and tracker entries. Use PASS, FAIL, NOT TESTED or NOT APPLICABLE (with rationale). Record blockers and flag material deviations lacking [informed approval](../../../docs/development/iteration-1/iteration-1-plan.md#deviation-detection-and-informed-approval).
 4. **Review all 13 dimensions:**
    1. Functional correctness & state-machine invariants
    2. Approved requirement compliance (FR/NFR/SC IDs)
@@ -60,11 +61,11 @@ Provide a rigorous, evidence-backed engineering review gate that catches archite
 
 ## Execution Procedure
 
-1. Inspect `git status` and changed files; confirm work matches an approved module LLD and authorized iteration.
+1. Inspect `git status` and changed files. Verify the approved plan version, human approval evidence, eligibility, accepted dependencies and authorized scope.
 2. Evaluate the diff across all 13 review dimensions, citing exact `file:line` locations.
 3. Run (or verify freshly executed outputs of) all applicable commands in [quality-gates.md](../../../docs/testing/quality-gates.md).
 4. Cross-check docs, [requirements-traceability.md](../../../docs/requirements/requirements-traceability.md), and [project-status.md](../../../docs/development/project-status.md) against actual code and test evidence.
-5. Output findings grouped by severity (`Critical`, `High`, `Medium`, `Low`), executed commands + actual outputs, verification limitations, and an explicit verdict (`APPROVED` / `CHANGES REQUIRED`).
+5. Record findings by severity, actual command evidence, limitations and an explicit readiness verdict for human acceptance. Link the independent report in the tracker and record acceptance only after explicit human approval.
 
 ## Validation Checklist
 

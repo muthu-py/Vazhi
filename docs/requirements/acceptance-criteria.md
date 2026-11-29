@@ -10,6 +10,8 @@
 
 ## Functional MVP
 
+The [approved Iteration 1 definition of done](../development/iteration-1/iteration-1-plan.md#acceptance-and-definition-of-done) applies these product criteria to work-item and final acceptance. It requires observed evidence and explicit human acceptance.
+
 - The user completes both real external-app workflows under deterministic guidance. The user performs every consequential action and reports final completion. Validate supported recovery, cancellation, repeat, pause and resume.
 - Host Wispr works for goal entry and external dictation on representative Windows/browser setups. Verify text fallback, spoken guidance, visible text, language choices, regional pronunciation and code-mixed examples.
 - Confirm that ambiguity, invalid transitions, stale requests and duplicates protect authoritative progress. Test isolated sessions and restart behaviour.

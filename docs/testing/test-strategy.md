@@ -9,4 +9,6 @@
 
 Run coverage through Vitest V8 and pytest-cov. Foundation percentages describe this small technical surface. Product coverage objectives apply to future application and domain logic. Functional implementation may use TestClient, unittest.mock and Testcontainers as appropriate.
 
+The [approved IP-04 strategy](../development/iteration-1/iteration-1-plan.md#testing-integration-and-reliability) adds module-by-module contract, integration and regression gates, plus whole-phase and final verification. Record measured evidence and distinguish module targets from foundation smoke results.
+
 Define test fixtures without private account data. Stress state transitions, stale and duplicate interactions, cancellation and recovery when modules are added. See [quality gates](quality-gates.md), [manual protocols](manual-testing-strategy.md) and [NFRs](../requirements/non-functional-requirements.md).

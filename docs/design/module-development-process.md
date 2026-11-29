@@ -1,23 +1,25 @@
 # Module development process
 
-LLD-01 is the approved integration and placement baseline. It leaves detailed rules, signatures, schemas and tests to the relevant future module. Dependencies and actual consumers determine ordering. The historical dependency sequence on pp. 351–354 was provisional and is not a committed iteration roadmap.
+LLD-01 is the approved integration and placement baseline. It leaves detailed rules, signatures, schemas and tests to the relevant future module. The [approved Iteration 1 roadmap](../development/iteration-1/iteration-1-plan.md) governs order and supersedes the provisional dependency sequence on pp. 351–354. Check accepted predecessors and item eligibility in the [tracker](../development/iteration-1/iteration-1-progress.md).
 
 1. Identify relevant approved requirements and confirm the module's responsibilities.
 2. Finalize internal structure and define domain models and public contracts.
 3. Specify classes, methods, functions, algorithms and business rules at the needed level of detail.
 4. Identify module dependencies, error handling, API and storage integration.
 5. Prepare unit, integration, contract and acceptance verification as applicable.
-6. Obtain explicit approval of the module-specific LLD.
-7. Implement, test and verify integration.
-8. Update links, requirements traceability and any affected ADR. Continue only with the next approved module.
+6. Discuss design and alternatives with the responsible developer, document the LLD using the [module plan template](../development/iteration-1/module-plan-template.md), and obtain explicit approval of the documented revision.
+7. Implement the approved revision, test and verify integration.
+8. Complete independent verification and resolve blocking findings. Record explicit human acceptance before dependent work. Update the tracker, requirements and any affected ADR through the approved deviation procedure.
 
 ```mermaid
 flowchart LR
-    Requirements --> Design["Module LLD"]
-    Design --> Approval["User design approval"]
+    Requirements --> Design["Discuss and document module LLD"]
+    Design --> Approval["Explicit plan approval"]
     Approval --> Implementation
     Implementation --> Tests["Independent and integrated tests"]
-    Tests --> Trace["Update docs and traceability"]
+    Tests --> Review["Independent verification"]
+    Review --> Acceptance["Explicit human acceptance"]
+    Acceptance --> Trace["Update tracker and traceability"]
 ```
 
 ## LLD-01 decisions

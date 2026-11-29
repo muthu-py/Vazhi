@@ -1,6 +1,6 @@
 # Vazhi
 
-**Current development stage · Iteration 0 — Project Foundation. Business modules and assistant functionality are planned.**
+**Current development stage · Iteration 0 validated. The Iteration 1 roadmap is approved. Functional implementation has yet to start.**
 
 Vazhi is a voice-first digital navigation assistant for older adults, initially Indian users aged 60 and above with limited digital literacy. Everyday tasks can be difficult when application interfaces, language and terminology are unfamiliar. Vazhi aims to help people learn by guiding them through actions they perform themselves in real applications.
 
@@ -51,4 +51,4 @@ In `frontend/` run `npm run lint`, `npm run format:check`, `npm run typecheck`, 
 
 Start at the [documentation index](docs/README.md), [architecture overview](docs/architecture/overview.md), [decision records](docs/architecture/adr/README.md) or [codebase structure](docs/design/codebase-structure.md).
 
-Future iterations are explicitly approved. Each business module requires a reviewed design before implementation. See [contribution guidance](CONTRIBUTING.md) and [agent instructions](AGENTS.md). Repository license selection is pending.
+Follow the [approved Iteration 1 plan](docs/development/iteration-1/iteration-1-plan.md) and [progress tracker](docs/development/iteration-1/iteration-1-progress.md). Each work item requires a discussed, documented and explicitly approved plan before implementation. See [contribution guidance](CONTRIBUTING.md) and [agent instructions](AGENTS.md). Repository license selection is pending.

@@ -176,7 +176,7 @@
   "custom_skills": [
     {
       "name": "vazhi-architecture",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "local_path": ".agents/skills/vazhi-architecture",
       "license": "Pending repository license selection",
       "supporting_dependencies": [
@@ -187,18 +187,24 @@
         "docs/architecture/state-ownership.md",
         "docs/design/codebase-structure.md",
         "docs/design/shared-contracts.md",
-        "docs/decisions/decision-register.md"
+        "docs/decisions/decision-register.md",
+        "docs/development/iteration-1/iteration-1-plan.md",
+        "docs/development/iteration-1/iteration-1-progress.md"
       ]
     },
     {
       "name": "vazhi-development-workflow",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "local_path": ".agents/skills/vazhi-development-workflow",
       "license": "Pending repository license selection",
       "supporting_dependencies": [
         "docs/development/iteration-strategy.md",
         "docs/development/project-status.md",
         "docs/development/development-workflow.md",
+        "docs/development/iteration-1/iteration-1-plan.md",
+        "docs/development/iteration-1/iteration-1-progress.md",
+        "docs/development/iteration-1/module-plan-template.md",
+        "docs/development/iteration-1/work-item-plan-template.md",
         "docs/design/module-development-process.md",
         "docs/requirements/requirements-traceability.md",
         "docs/testing/quality-gates.md"
@@ -248,12 +254,15 @@
     },
     {
       "name": "vazhi-code-review",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "local_path": ".agents/skills/vazhi-code-review",
       "license": "Pending repository license selection",
       "supporting_dependencies": [
         "AGENTS.md",
         "CONTRIBUTING.md",
+        "docs/development/iteration-1/iteration-1-plan.md",
+        "docs/development/iteration-1/iteration-1-progress.md",
+        "docs/development/iteration-1/validation-report-template.md",
         "docs/requirements/requirements-traceability.md",
         "docs/requirements/acceptance-criteria.md",
         "docs/testing/quality-gates.md",

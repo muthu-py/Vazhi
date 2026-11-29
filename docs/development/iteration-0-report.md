@@ -2,6 +2,10 @@
 
 Iteration 0 established the Vazhi repository foundation. The frontend reports real backend connectivity. FastAPI serves health, readiness and development API docs. Reproducible dependency locks, testing, linting, formatting, strict checks, containers, repository tooling and CI configuration support future module work.
 
+## Status after owner and independent verification
+
+Iteration 0 is validated. The project owner reported working Docker and confirmed the GitHub push. The independent validation summary reports PASS for Compose/Nginx and key-free startup, among other checks. That summary and the owner statements are recorded in `vazhi_ValidateIteration0-1plan.pdf` pp. 36–43. The historical local run below had no Docker Engine. Fresh Docker rebuilding, remote Actions and current online scans remain pending. See the [prerequisite register](../decisions/open-decisions-and-risks.md#iteration-1-prerequisite-findings).
+
 ## Deliverables
 
 - React/TypeScript, Vite and Tailwind startup screen with semantic status text, accessibility checks and manual recheck. React Router and TanStack Query wire the screen to the same-origin Fetch health request.
@@ -10,7 +14,7 @@ Iteration 0 established the Vazhi repository foundation. The frontend reports re
 - Independent frontend, backend and Playwright toolchains. GitHub Actions and Dependabot provide CI and update foundations. Local pre-commit configuration is opt-in.
 - Product, architecture, requirements, LLD-01, technical API, testing, deployment and development documentation. The [source index](../decisions/source-reference-index.md) records superseded proposals, 100 feature IDs, 130 FRs, 134 NFRs and the PDF export limits. The [ADR index](../architecture/adr/README.md) lists 12 decisions. The [codebase structure](../design/codebase-structure.md) shows the actual and evolved trees.
 
-## Verification
+## Original implementation-session verification
 
 | Check | Command or method | Status | Evidence |
 | --- | --- | --- | --- |
@@ -44,11 +48,11 @@ Physical source layout contains actual consumers. Bootstrap lifecycle is inline 
 ## Outstanding decisions and limits
 
 - The PDF export omits content from some interactive widgets. The acceptance criteria use the printed HLD list and enumerated requirements. See the [source reference index](../decisions/source-reference-index.md).
-- The first Docker-enabled run must verify image builds, service health, Nginx routing and startup without credentials or a project `.env`.
+- For release evidence, rerun a fresh Docker build and verify service health, Nginx routing and startup without credentials or a project `.env`.
 - License, contract fields, future persistence, product speech viability, real application layouts, deployment and accessibility conformance remain open. See [risks and decisions](../decisions/open-decisions-and-risks.md).
 
 ## Startup and Git state
 
 Run `docker compose up --build` from the root on a Docker-enabled host and open [http://localhost:3000](http://localhost:3000). The [local setup guide](../deployment/local-setup.md) also has the verified native development lane.
 
-The existing initial `main` branch and GitHub origin were preserved. New project files are untracked and no commit or push was made. Executable functionality is limited to the technical foundation. Iterations 1 and 2 have not started, and business modules are unimplemented.
+The original implementation session preserved `main` and the GitHub origin and ended with its new files untracked. The current workspace contains a foundation/skills commit. The owner reported the subsequent push. Executable functionality is limited to the technical foundation. The [Iteration 1 roadmap](iteration-1/iteration-1-plan.md) is approved and functional implementation has yet to start.
