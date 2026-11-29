@@ -1,0 +1,43 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${VAZHI_HOST_PORT:-3000}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - web
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  backend:
+    build: ./backend
+    environment:
+      VAZHI_ENVIRONMENT: ${VAZHI_ENVIRONMENT:-production}
+      VAZHI_LOG_LEVEL: ${VAZHI_LOG_LEVEL:-INFO}
+    networks:
+      - backend
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          from urllib.request import urlopen
+          from vazhi.core.config.settings import Settings
+          with urlopen("http://127.0.0.1:8000" + Settings().api_prefix + "/ready", timeout=2):
+              pass
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+networks:
+  web:
+  backend:
+    internal: true

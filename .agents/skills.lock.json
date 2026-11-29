@@ -1,0 +1,264 @@
+{
+  "manifest_type": "vazhi-skill-provenance-lock",
+  "schema_version": "1.0.0",
+  "note": "Project-specific provenance manifest (not an official Codex or Antigravity IDE configuration file).",
+  "auto_update": false,
+  "update_policy": "Manual only: upstream updates must be reviewed for security, compatibility, and Vazhi governance compliance, re-pinned to a verified Git commit SHA, and re-validated before updating.",
+  "external_skills": [
+    {
+      "name": "ui-ux-pro-max",
+      "frontmatter_name": "ui-ux-pro-max",
+      "upstream_repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "upstream_path": ".claude/skills/ui-ux-pro-max",
+      "commit_sha": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "local_path": ".agents/skills/ui-ux-pro-max",
+      "license": "MIT",
+      "supporting_dependencies": [
+        "Python 3.x standard library (no external pip dependencies for scripts/search.py)",
+        "Bundled data/*.csv, data/stacks/*.csv, references/*.md, and scripts/*.py"
+      ],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/ui-ux-pro-max/LICENSE for license preservation; normalized text line endings to LF; excluded __pycache__."
+      ]
+    },
+    {
+      "name": "web-design-guidelines",
+      "frontmatter_name": "web-design-guidelines",
+      "upstream_repo": "https://github.com/vercel-labs/agent-skills",
+      "upstream_path": "skills/web-design-guidelines",
+      "commit_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "local_path": ".agents/skills/web-design-guidelines",
+      "license": "Not specified in upstream repository (no root LICENSE file or frontmatter license field at pinned commit)",
+      "supporting_dependencies": [
+        "Bundled references/command.md (offline snapshot; no network fetch required)"
+      ],
+      "local_compatibility_modifications": [
+        "Normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "react-best-practices",
+      "frontmatter_name": "vercel-react-best-practices",
+      "upstream_repo": "https://github.com/vercel-labs/agent-skills",
+      "upstream_path": "skills/react-best-practices",
+      "commit_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "local_path": ".agents/skills/react-best-practices",
+      "license": "MIT (declared in SKILL.md frontmatter; no root LICENSE file in upstream repository)",
+      "supporting_dependencies": [
+        "Bundled rules/*.md, AGENTS.md (compiled rule reference), README.md, and metadata.json"
+      ],
+      "local_compatibility_modifications": [
+        "Normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "python-patterns",
+      "frontmatter_name": "python-patterns",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/python-patterns",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/python-patterns",
+      "license": "MIT",
+      "supporting_dependencies": [],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/python-patterns/LICENSE; normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "fastapi-patterns",
+      "frontmatter_name": "fastapi-patterns",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/fastapi-patterns",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/fastapi-patterns",
+      "license": "MIT",
+      "supporting_dependencies": [],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/fastapi-patterns/LICENSE; normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "api-design",
+      "frontmatter_name": "api-design",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/api-design",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/api-design",
+      "license": "MIT",
+      "supporting_dependencies": [],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/api-design/LICENSE; normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "python-testing",
+      "frontmatter_name": "python-testing",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/python-testing",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/python-testing",
+      "license": "MIT",
+      "supporting_dependencies": [],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/python-testing/LICENSE; normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "tdd-workflow",
+      "frontmatter_name": "tdd-workflow",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/tdd-workflow",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/tdd-workflow",
+      "license": "MIT",
+      "supporting_dependencies": [],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/tdd-workflow/LICENSE; normalized text line endings to LF.",
+        "Replaced unavailable $ECC_ROOT/scripts/setup-package-manager.js Step 0 shell probe with project-local manifest detection (pyproject.toml / package.json).",
+        "Constrained Git checkpoint commit instructions to require explicit authorization per AGENTS.md and pointed TDD evidence reports to docs/ rather than .claude/tdd/."
+      ]
+    },
+    {
+      "name": "verification-loop",
+      "frontmatter_name": "verification-loop",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/verification-loop",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/verification-loop",
+      "license": "MIT",
+      "supporting_dependencies": [],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/verification-loop/LICENSE; normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "security-review",
+      "frontmatter_name": "security-review",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/security-review",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/security-review",
+      "license": "MIT",
+      "supporting_dependencies": [
+        "Bundled cloud-infrastructure-security.md"
+      ],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/security-review/LICENSE; normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "e2e-testing",
+      "frontmatter_name": "e2e-testing",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/e2e-testing",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/e2e-testing",
+      "license": "MIT",
+      "supporting_dependencies": [],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/e2e-testing/LICENSE; normalized text line endings to LF."
+      ]
+    },
+    {
+      "name": "docker-patterns",
+      "frontmatter_name": "docker-patterns",
+      "upstream_repo": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/docker-patterns",
+      "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "local_path": ".agents/skills/docker-patterns",
+      "license": "MIT",
+      "supporting_dependencies": [],
+      "local_compatibility_modifications": [
+        "Copied upstream root LICENSE into .agents/skills/docker-patterns/LICENSE; normalized text line endings to LF."
+      ]
+    }
+  ],
+  "custom_skills": [
+    {
+      "name": "vazhi-architecture",
+      "version": "1.0.0",
+      "local_path": ".agents/skills/vazhi-architecture",
+      "license": "Pending repository license selection",
+      "supporting_dependencies": [
+        "docs/architecture/overview.md",
+        "docs/architecture/architectural-layers.md",
+        "docs/architecture/module-catalogue.md",
+        "docs/architecture/module-dependencies.md",
+        "docs/architecture/state-ownership.md",
+        "docs/design/codebase-structure.md",
+        "docs/design/shared-contracts.md",
+        "docs/decisions/decision-register.md"
+      ]
+    },
+    {
+      "name": "vazhi-development-workflow",
+      "version": "1.0.0",
+      "local_path": ".agents/skills/vazhi-development-workflow",
+      "license": "Pending repository license selection",
+      "supporting_dependencies": [
+        "docs/development/iteration-strategy.md",
+        "docs/development/project-status.md",
+        "docs/development/development-workflow.md",
+        "docs/design/module-development-process.md",
+        "docs/requirements/requirements-traceability.md",
+        "docs/testing/quality-gates.md"
+      ]
+    },
+    {
+      "name": "vazhi-accessible-ui",
+      "version": "1.0.0",
+      "local_path": ".agents/skills/vazhi-accessible-ui",
+      "license": "Pending repository license selection",
+      "supporting_dependencies": [
+        "docs/product/problem-and-users.md",
+        "docs/requirements/functional-requirements.md",
+        "docs/requirements/non-functional-requirements.md",
+        "docs/architecture/cross-cutting-concerns.md",
+        "docs/testing/manual-testing-strategy.md"
+      ]
+    },
+    {
+      "name": "vazhi-voice-interaction",
+      "version": "1.0.0",
+      "local_path": ".agents/skills/vazhi-voice-interaction",
+      "license": "Pending repository license selection",
+      "supporting_dependencies": [
+        "docs/architecture/adr/0003-wispr-first-input.md",
+        "docs/requirements/system-constraints.md",
+        "docs/requirements/functional-requirements.md",
+        "docs/architecture/module-catalogue.md",
+        "docs/architecture/system-data-flow.md",
+        "docs/architecture/technology-stack.md"
+      ]
+    },
+    {
+      "name": "vazhi-safety-privacy",
+      "version": "1.0.0",
+      "local_path": ".agents/skills/vazhi-safety-privacy",
+      "license": "Pending repository license selection",
+      "supporting_dependencies": [
+        "docs/requirements/system-constraints.md",
+        "docs/requirements/non-functional-requirements.md",
+        "docs/architecture/cross-cutting-concerns.md",
+        "docs/product/mvp-scope.md",
+        "docs/architecture/system-data-flow.md",
+        "docs/deployment/docker-architecture.md",
+        "docs/deployment/environment-configuration.md"
+      ]
+    },
+    {
+      "name": "vazhi-code-review",
+      "version": "1.0.0",
+      "local_path": ".agents/skills/vazhi-code-review",
+      "license": "Pending repository license selection",
+      "supporting_dependencies": [
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/requirements/requirements-traceability.md",
+        "docs/requirements/acceptance-criteria.md",
+        "docs/testing/quality-gates.md",
+        "docs/testing/test-strategy.md"
+      ]
+    }
+  ]
+}

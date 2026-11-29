@@ -1,0 +1,53 @@
+[project]
+name = "vazhi-backend"
+version = "0.1.0"
+description = "Vazhi application foundation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.116,<1",
+    "pydantic>=2.11,<3",
+    "pydantic-settings>=2.10,<3",
+    "structlog>=25.4,<27",
+    "uvicorn>=0.35,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "mypy>=1.16,<3",
+    "pytest>=8.4,<10",
+    "pytest-asyncio>=1.0,<2",
+    "pytest-cov>=6.2,<9",
+    "ruff>=0.12,<1",
+]
+
+[build-system]
+requires = ["uv_build==0.13.10"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "vazhi"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-config", "--strict-markers"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[tool.coverage.run]
+branch = true
+source = ["vazhi"]
+
+[tool.coverage.report]
+show_missing = true

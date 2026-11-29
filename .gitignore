@@ -1,0 +1,36 @@
+# Local configuration and private development artifacts
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+vazhipdfexport.pdf
+.vazhi-source-*
+.vazhi-tools/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node and test output
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Editor and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
