@@ -15,6 +15,7 @@ import type { Interaction } from "@/modules/interaction";
 import {
   FoundationPage,
   ProductPage,
+  PictureInPicture,
   productRoutes,
 } from "@/modules/presentation";
 import {
@@ -103,7 +104,9 @@ function ProductRuntime() {
     };
   }, [query]);
   return runtime ? (
-    <Outlet context={{ ...runtime, lastReply, onReply: setLastReply }} />
+    <PictureInPicture interaction={runtime.interaction}>
+      <Outlet context={{ ...runtime, lastReply, onReply: setLastReply }} />
+    </PictureInPicture>
   ) : (
     <main aria-busy="true">Vazhi</main>
   );

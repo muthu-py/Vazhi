@@ -6,6 +6,10 @@ Count accepted items only. Work-item percentage is accepted items divided by 19 
 
 ## Corrective sprint under I1-DEV-07
 
+- **I1-DEV-10 · PiP step navigation implemented, not accepted.** [Approved plan](work-item-plans/pip-step-navigation.md) and [implementation evidence](reports/19-pip-step-navigation.md); independent verification and owner acceptance remain pending.
+
+- **M01 PiP addendum · Implemented, not accepted.** [Owner-approved plan](module-plans/14-m01-pip-guidance-addendum.md) and [port verification](reports/18-pip-port-verification.md). Independent review and owner acceptance are pending.
+
 - **CR-01 · Accepted.** [Root-cause assessment and independent verdict](work-item-plans/cr-01-assessment.md).
 - **CR-02 · Accepted technically.** [Voice plan](work-item-plans/cr-02-voice-commands.md), [completion bar plan](work-item-plans/cr-02-progress-display.md), [implementation](reports/cr-02-implementation.md), and [independent validation](reports/cr-02-validation.md). Real Windows voice validation remains part of WI16.
 - **CR-03 · Accepted technically.** [Speech plan](work-item-plans/cr-03-multilingual-speech.md), [implementation](reports/cr-03-implementation.md), [independent validation](reports/cr-03-validation.md), and [audio provenance](speech-audio-provenance.md). Windows listening remains open.

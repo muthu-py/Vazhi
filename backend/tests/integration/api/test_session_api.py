@@ -70,6 +70,28 @@ async def turn(client, path, headers, snapshot, body):
 
 
 @pytest.mark.asyncio
+async def test_back_is_authoritative_and_replay_does_not_step_back_twice(client):
+    path, headers, state = await new_session(client)
+    state = (await turn(client, path, headers, state, text_input("send email")))["session"]
+    state = (await turn(client, path, headers, state, text_input("yes", state)))["session"]
+    state = (await turn(client, path, headers, state, text_input("yes", state)))["session"]
+    command = mutation(state, input=text_input("back", state))
+    response = await client.post(f"{path}/interactions", headers=headers, json=command)
+    assert response.status_code == 200, response.text
+    updated = response.json()["session"]
+    assert updated["task"]["current_step_id"] == "compose_email"
+    assert updated["task"]["progress"]["completed_steps"] == 1
+    assert updated["task"]["verification"] is None
+    replay = await client.post(f"{path}/interactions", headers=headers, json=command)
+    assert replay.json() == response.json()
+    assert (await client.get(path, headers=headers)).json() == updated
+    stale = mutation(state, input=text_input("back", state))
+    assert (
+        await client.post(f"{path}/interactions", headers=headers, json=stale)
+    ).status_code == 409
+
+
+@pytest.mark.asyncio
 async def test_session_access_preference_retention_and_cross_route_replay(client):
     path, headers, original = await new_session(client)
     other_path, other_headers, other = await new_session(client)

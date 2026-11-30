@@ -21,6 +21,7 @@ import type { ProductCopy } from "../product-copy";
 import { EndSession, RecordingInput, RequestInput } from "./RequestPanels";
 import { SettingsPanel } from "./SettingsPanel";
 import { TaskPanel, TaskProgress, taskName } from "./TaskPanel";
+import { usePictureInPicture } from "./PictureInPicture";
 import "./assistant.css";
 
 export const productRoutes = {
@@ -81,6 +82,7 @@ export function ProductPage({
   onReply: (reply: string) => void;
 }) {
   const navigate = useNavigate();
+  const onOpenExternal = usePictureInPicture();
   const location = useLocation();
   const view = useSyncExternalStore(
     interaction.subscribe,
@@ -203,7 +205,7 @@ export function ProductPage({
           translate="no"
           onClick={interaction.interrupt}
         >
-          <span aria-hidden="true">◉</span> vazhi
+          <span className="vazhi-brand-mark" aria-hidden="true" /> vazhi
         </Link>
         <nav aria-label={words.nav}>
           <NavLink to="/" end onClick={interaction.interrupt}>
@@ -425,6 +427,16 @@ export function ProductPage({
                   : words.guidanceLead
               }
             />
+            {task.state === "active" && (
+              <button
+                className="vazhi-pip-launch"
+                onClick={() => onOpenExternal(task.workflow_id)}
+              >
+                {task.workflow_id === "gmail.send_email"
+                  ? copy.openGmail
+                  : copy.openMaps}
+              </button>
+            )}
             <TaskPanel
               key={task.task_id}
               task={task}

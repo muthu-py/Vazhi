@@ -261,7 +261,7 @@ export function TaskPanel({
   );
 }
 
-function recoveryLabel(copy: AssistantCopy, trigger: string) {
+export function recoveryLabel(copy: AssistantCopy, trigger: string) {
   const field =
     (
       [

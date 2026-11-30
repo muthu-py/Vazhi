@@ -60,6 +60,18 @@ const en = {
   destination: "destination",
   origin: "starting point",
   routes: "routes",
+  openGmail: "Open Gmail with guidance",
+  openMaps: "Open Maps with guidance",
+  openSite: "Open the website",
+  pipUnavailable:
+    "Floating guidance is unavailable. You can return here for each step.",
+  externalBlocked: "The browser blocked the new tab.",
+  floatingTitle: "Floating guidance",
+  done: "Done",
+  previousStep: "Back",
+  nextStep: "Next",
+  backToVazhi: "Back to Vazhi",
+  success: "You completed this task.",
 };
 
 const ta: typeof en = {
@@ -122,6 +134,18 @@ const ta: typeof en = {
   destination: "செல்லும் இடம்",
   origin: "புறப்படும் இடம்",
   routes: "வழிகள்",
+  openGmail: "வழிகாட்டலுடன் ஜிமெயிலைத் திறக்கவும்",
+  openMaps: "வழிகாட்டலுடன் மேப்ஸைத் திறக்கவும்",
+  openSite: "இணையதளத்தைத் திறக்கவும்",
+  pipUnavailable:
+    "மிதக்கும் வழிகாட்டல் கிடைக்கவில்லை. ஒவ்வொரு படிக்கும் இங்கே திரும்பவும்.",
+  externalBlocked: "புதிய தாவலை உலாவி தடுத்தது.",
+  floatingTitle: "மிதக்கும் வழிகாட்டல்",
+  done: "முடிந்தது",
+  previousStep: "பின்செல்",
+  nextStep: "அடுத்தது",
+  backToVazhi: "வழிக்கு திரும்புங்கள்",
+  success: "இந்தப் பணியை முடித்துவிட்டீர்கள்.",
 };
 
 const hi: typeof en = {
@@ -183,6 +207,17 @@ const hi: typeof en = {
   destination: "मंज़िल",
   origin: "निकलने की जगह",
   routes: "रास्ते",
+  openGmail: "मदद के साथ जीमेल खोलें",
+  openMaps: "मदद के साथ मैप्स खोलें",
+  openSite: "वेबसाइट खोलें",
+  pipUnavailable: "फ्लोटिंग मदद उपलब्ध नहीं है। हर चरण के लिए यहाँ लौटें।",
+  externalBlocked: "ब्राउज़र ने नया टैब रोक दिया।",
+  floatingTitle: "फ्लोटिंग मदद",
+  done: "हो गया",
+  previousStep: "पीछे",
+  nextStep: "अगला",
+  backToVazhi: "वाझी पर वापस जाएँ",
+  success: "आपने यह काम पूरा कर लिया।",
 };
 
 export const assistantCopy: Record<Language, typeof en> = {

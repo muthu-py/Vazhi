@@ -10,4 +10,8 @@
 
 **Corrective sprint.** CR-01 through CR-08 have delegated technical acceptance, including operator preparation only for CR-08. The seven Framer-derived routes use live Session projections. The app accepts eligible foreground commands, shows M08 workflow completion counts and plays bundled same-language guidance when browser speech cannot start. WI16 remains blocked on real operator input, audibility, accessibility and external-app validation. WI17–WI19 are not started. [Corrective report](iteration-1/corrective-sprint-report.md) · [Windows checklist](iteration-1/wi16-windows-checklist.md)
 
+**Picture-in-picture port.** The owner-approved M01 floating-guidance addendum has been ported onto the corrective-sprint baseline, reusing its existing progress projection. Local unit, build and headed Chrome and Firefox 159 browser checks passed; independent review and owner acceptance are pending. [Port verification](iteration-1/reports/18-pip-port-verification.md)
+
+**PiP step navigation.** M08 supports user-requested Back, while PiP uses Next and final Done for user-reported progression. Automated checks passed; the reported native-window stacking problem and independent acceptance remain open. [Implementation evidence](iteration-1/reports/19-pip-step-navigation.md)
+
 PS-01 contains 18 approved skills. See the [Iteration 0 report](iteration-0-report.md) for evidence, the [prerequisite register](../decisions/open-decisions-and-risks.md#iteration-1-prerequisite-findings) for IDE runtime, licensing and deployment verification gaps, and the [iteration strategy](iteration-strategy.md) for approval boundaries.

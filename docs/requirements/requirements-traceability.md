@@ -2,6 +2,8 @@
 
 The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to ownership, design and verification. The [decision register](../decisions/decision-register.md) and [ADR index](../architecture/adr/README.md) resolve the design IDs. Verification is the intended method. The [Iteration 0 report](../development/iteration-0-report.md) records what actually ran. NFR scope or targets use the source wording where supplied and have no invented P0/P1/P2 assignment.
 
+The M01 floating-guidance port supports FR-01.04–07 using the existing M08 progress projection; its local checks and outstanding validation are recorded in the [PiP port report](../development/iteration-1/reports/18-pip-port-verification.md).
+
 ## FR-01 · Presentation and user interaction
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |

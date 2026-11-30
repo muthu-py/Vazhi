@@ -41,6 +41,7 @@ def _aliases(*values: str) -> frozenset[str]:
 
 
 _CONTROLS = {
+    TaskControl.BACK: ("back",),
     TaskControl.PAUSE: (
         "pause",
         "please pause",

@@ -55,6 +55,38 @@ def report_outcome(outcome_id: str) -> EvidenceReport:
     return EvidenceReport(EvidenceKind.OUTCOME_REPORTED, outcome_id)
 
 
+def test_back_returns_to_previous_step_and_requires_new_evidence(
+    orchestrator: TaskOrchestrator,
+) -> None:
+    first = start_maps(orchestrator).task
+    second = orchestrator.handle_evidence(
+        first, 0, report_outcome("maps_open_reported"), LanguageCode.EN_IN
+    ).task
+    back = orchestrator.handle_control(second, 1, TaskControl.BACK, LanguageCode.EN_IN)
+    assert back.task.current_step_id == first.current_step_id
+    assert back.task.state_version == 2
+    assert orchestrator.progress(back.task).completed_steps == 0
+    assert back.guidance is not None
+    assert back.guidance.expected_response_id == "maps_open_reported"
+    with pytest.raises(StaleTaskStateError):
+        orchestrator.handle_control(back.task, 1, TaskControl.BACK, LanguageCode.EN_IN)
+    with pytest.raises(TaskStateError):
+        orchestrator.handle_control(back.task, 2, TaskControl.BACK, LanguageCode.EN_IN)
+    again = orchestrator.handle_evidence(
+        back.task, 2, report_outcome("maps_open_reported"), LanguageCode.EN_IN
+    )
+    assert again.task.current_step_id == second.current_step_id
+
+
+def test_back_is_rejected_for_paused_and_terminal_tasks(orchestrator: TaskOrchestrator) -> None:
+    task = start_maps(orchestrator).task
+    for state in (TaskState.PAUSED, TaskState.COMPLETED, TaskState.CANCELLED):
+        with pytest.raises(TaskStateError):
+            orchestrator.handle_control(
+                replace(task, state=state), 0, TaskControl.BACK, LanguageCode.EN_IN
+            )
+
+
 def test_start_pins_supported_workflow_and_returns_its_first_instruction(
     orchestrator: TaskOrchestrator,
 ) -> None:

@@ -44,6 +44,7 @@ class TaskState(StrEnum):
 
 
 class TaskControl(StrEnum):
+    BACK = "back"
     PAUSE = "pause"
     RESUME = "resume"
     CANCEL = "cancel"

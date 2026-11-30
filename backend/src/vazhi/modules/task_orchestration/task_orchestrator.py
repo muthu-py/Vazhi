@@ -210,6 +210,26 @@ class TaskOrchestrator:
     ) -> TaskResult:
         """Apply lifecycle controls or re-render current guidance without progression."""
         self._require_current(task, expected_state_version)
+        if control is TaskControl.BACK and task.state is TaskState.ACTIVE:
+            workflow = self._get_task_workflow(task)
+            index = workflow.steps.index(_step(workflow, task.current_step_id))
+            if index == 0:
+                raise TaskStateError("already at the first step")
+            previous = workflow.steps[index - 1]
+            request = _guidance_request(
+                GuidanceInstructionKind.ACTION,
+                previous.action_id,
+                previous.expected_outcome_id,
+                language,
+            )
+            guidance = _render(request)
+            updated = replace(
+                task,
+                current_step_id=previous.id,
+                state_version=task.state_version + 1,
+                last_guidance_request=request,
+            )
+            return TaskResult(task=updated, guidance=guidance)
         if control in (TaskControl.REPEAT, TaskControl.HELP):
             if task.state is not TaskState.ACTIVE:
                 raise TaskStateError("guidance controls require an active task")

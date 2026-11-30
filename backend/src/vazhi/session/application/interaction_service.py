@@ -180,7 +180,12 @@ class InteractionService:
             instruction = None
             feedback = None
         verification = result.verification_result
-        if verification is None and snapshot.task and snapshot.task.task_id == task.task_id:
+        if (
+            verification is None
+            and snapshot.task
+            and snapshot.task.task_id == task.task_id
+            and snapshot.task.current_step_id == task.current_step_id
+        ):
             verification = snapshot.verification
         return replace(
             snapshot,

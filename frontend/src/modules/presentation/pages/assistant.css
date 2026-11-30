@@ -26,6 +26,40 @@
   --ring: #ddd;
 }
 
+.vazhi-pip-launch {
+  width: 100%;
+  margin-block-end: 1rem;
+}
+.vazhi-pip-notice {
+  min-height: 0;
+  padding: 1rem;
+}
+.vazhi-floating {
+  width: 100%;
+}
+.vazhi-floating-panel {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.vazhi-floating-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+.vazhi-floating-header h1 {
+  font-size: 1.35rem;
+}
+.vazhi-floating-instruction {
+  margin-block: 0.65rem;
+  line-height: 1.42;
+}
+.vazhi-pip-back {
+  margin-block-start: 0.75rem;
+}
+
 .vazhi-page {
   width: min(100%, 67rem);
   margin-inline: auto;
@@ -82,6 +116,11 @@
   color: var(--accent);
   font-size: 1.7rem;
   letter-spacing: -0.035em;
+}
+.vazhi-brand-mark {
+  width: 3rem;
+  height: 2rem;
+  background: url("/assets/vazhi-logo.png") center / 245% no-repeat;
 }
 .vazhi-page-heading {
   margin-bottom: 1.45rem;
