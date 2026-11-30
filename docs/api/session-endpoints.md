@@ -17,6 +17,10 @@ The session projection includes `session_id`, `created_at`, `idle_timeout_second
 
 An active text-entry step may also include `dictation_cues`, an ordered array of `{text, language}` values to display one at a time. Other steps, paused tasks and terminal tasks return an empty array. Older projections without the field remain readable by the frontend. Displaying or listening to a cue submits no report and has no effect on task progress. A later guidance-producing interaction uses the current language preference.
 
+`voice_commands` lists exact command aliases available in the current conversation and task state. A user-initiated browser capture may submit a finalized, matching command through the existing contextual text turn. M04 classifies it again, M09 evaluates any user-reported evidence, and M08 applies the transition. General Wispr dictation and typed input require explicit submission.
+
+`progress` contains `current_step` (one-based), `completed_steps`, and `total_steps`. M08 counts steps in the current workflow order. Recovery can lower the count. Pausing or cancelling preserves the count. Only completed tasks have `completed_steps` equal to `total_steps`. Clients can read older projections without this field and omit the bar.
+
 Preference fields are `language` (`en-IN`, `ta-IN`, or `hi-IN`), `speech_speed` (number from 0.7 through 1.2, inclusive), `text_size_px` (22, 26, or 30), and `high_contrast` (boolean). Defaults are `en-IN`, 1.0, 22, and false. They persist for the active session and apply to future guidance. Each new session starts with the defaults.
 
 ## Send a turn

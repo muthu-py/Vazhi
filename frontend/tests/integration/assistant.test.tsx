@@ -46,7 +46,7 @@ test("starts an assistant session, focuses the review field and never auto-submi
   const user = userEvent.setup();
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={["/assistant"]}>
         <AppRoutes />
       </MemoryRouter>
     </QueryClientProvider>,
@@ -54,13 +54,7 @@ test("starts an assistant session, focuses the review field and never auto-submi
   await user.click(
     await screen.findByRole("button", { name: "Start guidance" }),
   );
-  expect(document.activeElement).toBe(
-    await screen.findByRole("heading", { name: "Current guidance" }),
-  );
-  await user.click(
-    await screen.findByRole("button", { name: "Speak or type" }),
-  );
-  const text = screen.getByRole("textbox", { name: "Your request" });
+  const text = await screen.findByRole("textbox", { name: "Your request" });
   expect(document.activeElement).toBe(text);
   await user.type(text, "bus route");
   expect(transport).toHaveBeenCalledTimes(1);
@@ -68,6 +62,7 @@ test("starts an assistant session, focuses the review field and never auto-submi
   expect(
     await screen.findByText("Which place would you like to travel to?"),
   ).toBeDefined();
+  expect((text as HTMLTextAreaElement).value).toBe("");
   expect(screen.getByText("bus route")).toBeDefined();
   transport.mockRejectedValueOnce(new TypeError("offline"));
   await user.type(text, "Pune");

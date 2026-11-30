@@ -147,6 +147,7 @@ async def test_gmail_reports_review_recovery_and_completion(client):
     result = await turn(client, path, headers, state, text_input("send email"))
     assert result["route"] == "start_task"
     state = result["session"]
+    assert state["task"]["progress"] == {"current_step": 1, "completed_steps": 0, "total_steps": 8}
 
     for step in (
         "open_gmail",
@@ -158,6 +159,7 @@ async def test_gmail_reports_review_recovery_and_completion(client):
         assert state["task"]["current_step_id"] == step
         state = (await turn(client, path, headers, state, text_input("yes", state)))["session"]
     assert state["task"]["current_step_id"] == "review_details"
+    assert state["task"]["progress"]["completed_steps"] == 5
     assert "recipient_incorrect_reported" in state["task"]["recovery_trigger_ids"]
     for reply in ("no", "I'm not sure", "How do I do this?"):
         state = (await turn(client, path, headers, state, text_input(reply, state)))["session"]
@@ -168,6 +170,7 @@ async def test_gmail_reports_review_recovery_and_completion(client):
     recovery = report_input(state, "recovery_trigger_reported", "recipient_incorrect_reported")
     state = (await turn(client, path, headers, state, recovery))["session"]
     assert state["task"]["current_step_id"] == "enter_recipient"
+    assert state["task"]["progress"]["completed_steps"] == 2
 
     for step in (
         "enter_recipient",
@@ -185,6 +188,7 @@ async def test_gmail_reports_review_recovery_and_completion(client):
             )
         )["session"]
     assert state["task"]["state"] == "completed"
+    assert state["task"]["progress"] == {"current_step": 8, "completed_steps": 8, "total_steps": 8}
     assert state["task"]["verification"]["provenance"] == "user_reported"
     assert state["task"]["expected_response_id"] is None
     assert state["task"]["available_actions"] == []
@@ -378,6 +382,7 @@ async def test_pause_guards_confirmations_and_uncertainty_never_advances(client)
     path, headers, start = await new_session(client)
     state = (await turn(client, path, headers, start, text_input("send email")))["session"]
     paused = (await turn(client, path, headers, state, text_input("pause", state)))["session"]
+    assert paused["task"]["progress"] == state["task"]["progress"]
     blocked = await client.post(
         f"{path}/interactions",
         headers=headers,
@@ -414,6 +419,16 @@ async def test_pause_guards_confirmations_and_uncertainty_never_advances(client)
         state = (await turn(client, path, headers, state, text_input(control, state)))["session"]
         assert state["task"]["current_step_id"] == "open_gmail"
         assert state["task"]["instruction"]["language"] == "ta-IN"
+    advanced = (await turn(client, path, headers, state, text_input("Done", state)))["session"]
+    cancelled = (await turn(client, path, headers, advanced, text_input("cancel", advanced)))[
+        "session"
+    ]
+    assert cancelled["task"]["state"] == "cancelled"
+    assert cancelled["task"]["progress"] == {
+        "current_step": 2,
+        "completed_steps": 1,
+        "total_steps": 8,
+    }
 
 
 @pytest.mark.asyncio
@@ -471,3 +486,38 @@ async def test_real_dictation_cues_are_ordered_and_do_not_imply_evidence(
     assert len(resumed["task"]["dictation_cues"]) == 5
     assert all(cue["language"] == "hi-IN" for cue in resumed["task"]["dictation_cues"])
     assert resumed["task"]["current_step_id"] == state["task"]["current_step_id"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "phrase", ["Done.", "I did it", "முடிச்சிட்டேன்", "Mudichiten", "हो गया", "Ho gaya"]
+)
+async def test_contextual_completion_commands_are_projected_and_advance_once(client, phrase):
+    path, headers, initial = await new_session(client)
+    state = (await turn(client, path, headers, initial, text_input("send email")))["session"]
+    assert phrase.rstrip(".").lower() in state["task"]["voice_commands"]
+    body = mutation(state, input=text_input(phrase, state))
+    result = await client.post(f"{path}/interactions", headers=headers, json=body)
+    assert result.json()["session"]["task"]["current_step_id"] == "compose_email"
+    assert result.json()["session"]["task"]["verification"]["provenance"] == "user_reported"
+    retry = await client.post(f"{path}/interactions", headers=headers, json=body)
+    assert retry.json() == result.json()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "What is the next step?",
+        "I haven't done it",
+        '"Done"',
+        "＂Done＂",
+        "I think it is done",
+        "Next step",
+    ],
+)
+async def test_unsafe_or_informational_confirmation_keeps_step(client, phrase):
+    path, headers, initial = await new_session(client)
+    state = (await turn(client, path, headers, initial, text_input("send email")))["session"]
+    result = await turn(client, path, headers, state, text_input(phrase, state))
+    assert result["session"]["task"]["current_step_id"] == "open_gmail"

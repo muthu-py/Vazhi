@@ -168,6 +168,12 @@ class VerificationView(StrictModel):
     matched_trigger_id: Identifier | None
 
 
+class TaskProgressView(StrictModel):
+    current_step: Annotated[int, Field(ge=1)]
+    completed_steps: Annotated[int, Field(ge=0)]
+    total_steps: Annotated[int, Field(ge=1)]
+
+
 class TaskView(StrictModel):
     task_id: TaskId
     workflow_id: Identifier
@@ -180,6 +186,8 @@ class TaskView(StrictModel):
     available_actions: list[TaskControl]
     recovery_trigger_ids: list[Identifier]
     dictation_cues: list[GuidanceView]
+    voice_commands: list[str]
+    progress: TaskProgressView
     verification: VerificationView | None
 
 
@@ -256,6 +264,9 @@ def _task_view(snapshot: SessionSnapshot) -> TaskView | None:
     task = snapshot.task
     if task is None:
         return None
+    progress = snapshot.progress
+    if progress is None:
+        raise ValueError("task progress projection is missing")
     verification = snapshot.verification
     return TaskView(
         task_id=task.task_id,
@@ -270,6 +281,12 @@ def _task_view(snapshot: SessionSnapshot) -> TaskView | None:
         else None,
         available_actions=list(_CONTROLS.get(task.state, ())),
         recovery_trigger_ids=list(snapshot.recovery_trigger_ids),
+        voice_commands=list(snapshot.voice_commands),
+        progress=TaskProgressView(
+            current_step=progress.current_step,
+            completed_steps=progress.completed_steps,
+            total_steps=progress.total_steps,
+        ),
         dictation_cues=[
             GuidanceView(text=cue.text, language=cue.language) for cue in snapshot.dictation_cues
         ],

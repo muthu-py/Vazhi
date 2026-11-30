@@ -40,6 +40,7 @@ from vazhi.modules.task_orchestration.models import (
     TaskCollaborationError,
     TaskControl,
     TaskInitializationError,
+    TaskProgress,
     TaskResult,
     TaskSnapshot,
     TaskState,
@@ -234,6 +235,17 @@ class TaskOrchestrator:
             updated = replace(task, state=TaskState.CANCELLED, state_version=task.state_version + 1)
             return TaskResult(task=updated)
         raise TaskStateError("control is invalid for the task's current state")
+
+    def progress(self, task: TaskSnapshot) -> TaskProgress:
+        """Count steps in the current validated workflow order."""
+        workflow = self._get_task_workflow(task)
+        index = workflow.steps.index(_step(workflow, task.current_step_id))
+        total = len(workflow.steps)
+        return TaskProgress(
+            current_step=index + 1,
+            completed_steps=total if task.state is TaskState.COMPLETED else index,
+            total_steps=total,
+        )
 
     def recovery_trigger_ids(self, task: TaskSnapshot) -> tuple[str, ...]:
         """Expose the declared mistake reports for an active step."""

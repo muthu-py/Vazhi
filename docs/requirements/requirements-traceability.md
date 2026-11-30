@@ -10,7 +10,7 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 | FR-01.02 | Allow users to select their preferred language. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | UI locale selection and document language verified in Chromium. |
 | FR-01.03 | Provide a Wispr-compatible text input field. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Native input and user-activated focus verified in M01 and M02. Real Wispr remains WI16. |
 | FR-01.04 | Display assistant instructions and user responses. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Current guidance and ephemeral latest user response verified. |
-| FR-01.05 | Display current task status and progress. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Backend-authoritative task lifecycle and current step displayed in WI14/WI15. |
+| FR-01.05 | Display current task status and progress. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | CR-02 and CR-05 show a named progress bar, actual step count and percentage from M08. Both workflows reached 100% only after reported final confirmation in live browser tests. |
 | FR-01.06 | Provide repeat, pause, resume, help and cancel controls. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Task controls use current backend capabilities. Integration verified in WI15. |
 | FR-01.07 | Display processing, speaking and error states. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Status, errors, retry and focus recovery verified in WI14. |
 | FR-01.08 | Provide onboarding instructions for first-time users. | M01 | P1 | HLD-02/03 | Keyboard and screen reader checks on real UI | Optional enhancement |
@@ -27,7 +27,7 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 | FR-02.05 | Provide manual text input as a fallback. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Typed fallback verified in WI11. |
 | FR-02.06 | Recognize configured Tamil, Hindi, English, Tanglish and Hinglish inputs. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Unicode transport through M02 verified. Real host recognition remains pending. |
 | FR-02.07 | Handle empty, invalid and unsupported input gracefully. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Blank and length checks verified in WI11. Backend routes unsupported turns. |
-| FR-02.08 | Provide browser-based speech recognition as an alternative. | M02 | P1 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Optional enhancement |
+| FR-02.08 | Provide browser-based speech recognition as an alternative. | M02 | P1 | HLD-03/TS-03 | Local provider tests, Session API and browser progression | User-initiated foreground commands implemented in CR-02. Recognition events simulated for browser tests. Windows microphone and language-pack recognition pending. |
 | FR-02.09 | Support additional speech providers through replaceable implementations. | M02 | P2 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Deferred |
 
 ## FR-03 · Speech synthesis
@@ -41,7 +41,7 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 | FR-03.05 | Support playback cancellation and interruption. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
 | FR-03.06 | Display text when speech synthesis fails or is unavailable. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
 | FR-03.07 | Prevent overlapping assistant speech playback. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
-| FR-03.08 | Provide bundled audio fallback where necessary. | M03 | P1 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Optional enhancement |
+| FR-03.08 | Provide bundled audio fallback where necessary. | M03 | P1 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | CR-03 plays bundled English, Tamil and Hindi clips using actual Chromium media events when browser voices are unavailable. Windows listening and pronunciation remain WI16 checks. |
 | FR-03.09 | Support alternative TTS providers. | M03 | P2 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Deferred |
 
 ## FR-04 · Conversation management
@@ -204,7 +204,7 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 | FR-16.01 | Create and maintain isolated user sessions. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Implemented and independently validated in Item 10. |
 | FR-16.02 | Expire inactive sessions and release associated resources. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Implemented and independently validated in Item 10. |
 | FR-16.03 | Maintain temporary state using in-memory repositories. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Implemented and independently validated in Item 10. |
-| FR-16.04 | Synchronize frontend state with authoritative backend responses. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Versioned backend projections verified in Item 10. Frontend consumption is downstream. |
+| FR-16.04 | Synchronize frontend state with authoritative backend responses. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Item 10 verified versioned projections. CR-02 verified frontend voice-turn reconciliation and the M08-derived completion indicator in a browser backed by FastAPI. |
 | FR-16.05 | Provide centralized application configuration. | Core | P0 | HLD-05/07 | pytest defaults and environment override cases | Foundation settings extended for session limits and expiry in Item 10. |
 | FR-16.06 | Provide structured operational logging. | Core | P0 | HLD-05/07 | pytest JSON startup and shutdown events | Structured lifecycle and safe session error logging verified in Item 10. |
 | FR-16.07 | Provide application health information. | API | P0 | HLD-05/07 | pytest technical response, readiness lifecycle and OpenAPI cases | Liveness and readiness regression and key-free startup verified in Item 10. |
@@ -216,7 +216,7 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Scope | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| NFR-01.01 | Deterministic backend response latency | M01 / M03 / API | p95 ≤ 500 ms | HLD-06 | Timed measurements in a defined environment | Planned for functional MVP |
+| NFR-01.01 | Deterministic backend response latency | M01 / M03 / API | p95 ≤ 500 ms | HLD-06 | Timed measurements in a defined environment | CR-07 native loopback probe measured p95 15.36 ms across 240 turns in 20 concurrent sessions. WI17 system acceptance remains open. |
 | NFR-01.02 | Initial application load after containers are ready | M01 / M03 / API | ≤ 3 seconds locally | HLD-06 | Timed measurements in a defined environment | Pending validation |
 | NFR-01.03 | Visual response to user interaction | M01 / M03 / API | ≤ 100 ms for local controls | HLD-06 | Timed measurements in a defined environment | Planned for functional MVP |
 | NFR-01.04 | Assistant speech initiation after response | M01 / M03 / API | ≤ 1 second, when voice is available | HLD-06 | Timed measurements in a defined environment | Planned for functional MVP |
@@ -372,9 +372,9 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 | NFR-12.01 | Unit test critical business rules. | All module owners / CI | Mandatory | TS-06 | Coverage, CI and system smoke tests | Planned for functional MVP |
 | NFR-12.02 | Test defined state machine transitions and guards. | All module owners / CI | All defined transitions | TS-06 | Coverage, CI and system smoke tests | Planned for functional MVP |
 | NFR-12.03 | Validate backend API integration. | All module owners / CI | All critical endpoints | TS-06 | Coverage, CI and system smoke tests | Partially addressed by foundation |
-| NFR-12.04 | Validate both end-to-end workflows. | All module owners / CI | Gmail and Maps | TS-06 | Coverage, CI and system smoke tests | Planned for functional MVP |
-| NFR-12.05 | Core backend application/domain test coverage. | All module owners / CI | ≥ 80% line coverage | TS-06 | Coverage, CI and system smoke tests | Planned for functional MVP |
-| NFR-12.06 | Frontend application/core logic test coverage. | All module owners / CI | ≥ 70% line coverage | TS-06 | Coverage, CI and system smoke tests | Planned for functional MVP |
+| NFR-12.04 | Validate both end-to-end workflows. | All module owners / CI | Gmail and Maps | TS-06 | Coverage, CI and system smoke tests | CR-07 browser regression passed both Vazhi sessions through Compose. Actual Gmail and Maps actions await WI16 operator evidence. |
+| NFR-12.05 | Core backend application/domain test coverage. | All module owners / CI | ≥ 80% line coverage | TS-06 | Coverage, CI and system smoke tests | CR-07 measured 95% combined coverage over the backend and passed 503 tests. |
+| NFR-12.06 | Frontend application/core logic test coverage. | All module owners / CI | ≥ 70% line coverage | TS-06 | Coverage, CI and system smoke tests | CR-07 measured 76.43% across frontend lines and passed 34 tests including the live Session API case. |
 | NFR-12.07 | Static typing and lint checks. | All module owners / CI | No unresolved blocking errors | TS-06 | Coverage, CI and system smoke tests | Implemented in foundation |
 | NFR-12.08 | Accessibility testing. | All module owners / CI | Automated and manual | TS-06 | Coverage, CI and system smoke tests | Partially addressed by foundation |
 | NFR-12.09 | Wispr and TTS host-level testing. | All module owners / CI | Real Windows environment | TS-06 | Coverage, CI and system smoke tests | Planned for functional MVP |

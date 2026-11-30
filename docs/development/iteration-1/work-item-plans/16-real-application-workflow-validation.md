@@ -20,4 +20,6 @@ Use real manual evidence for technical acceptance. Browser automation already te
 
 ## Execution checkpoint
 
-The production-mode stack was rebuilt and started in the isolated `vazhi-manual-validation` project with `VAZHI_HOST_PORT=23011`. The command `docker compose -p vazhi-manual-validation up --build --detach --wait --wait-timeout 90` completed successfully, both services became healthy, and `/api/v1/ready` returned ready. The [local assistant](http://127.0.0.1:23011/) is running for the manual walkthrough. Real Gmail, Maps, host Wispr, and audible speech results are NOT TESTED until the operator provides evidence.
+**Current build.** The corrected [local Vazhi walkthrough](http://127.0.0.1:23012/) runs in the separate `vazhi-corrective-validation` Compose project. Both services passed health checks, and the browser suite passed all 14 cases against its Nginx origin. Use the [corrected Windows checklist](../wi16-windows-checklist.md) for the operator results. This remains **BLOCKED** on actual operator evidence.
+
+The original pre-correction smoke used `vazhi-manual-validation` at port 23011. Its infrastructure check passed. Real Gmail, Maps, host Wispr, and audible speech results remain **NOT TESTED**.

@@ -63,6 +63,13 @@ class TaskSnapshot:
 
 
 @dataclass(frozen=True, slots=True)
+class TaskProgress:
+    current_step: int
+    completed_steps: int
+    total_steps: int
+
+
+@dataclass(frozen=True, slots=True)
 class TaskResult:
     task: TaskSnapshot
     guidance: GuidanceInstruction | None = None

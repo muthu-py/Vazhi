@@ -11,6 +11,7 @@ import type {
   SessionClient,
 } from "@/infrastructure/api/session";
 import type { SpeechController } from "@/modules/speech_synthesis";
+import { matchesVoiceCommand } from "@/modules/voice_input";
 
 export interface InteractionSnapshot {
   busy: boolean;
@@ -211,6 +212,16 @@ export function createInteraction(
     terminate,
     retry,
     submit(text: string) {
+      return queue({ input: { kind: "text", text, context: context() } });
+    },
+    submitVoice(text: string, captured: Session) {
+      const allowed = captured.task?.voice_commands;
+      if (
+        state.session !== captured ||
+        !allowed ||
+        !matchesVoiceCommand(text, allowed)
+      )
+        return false;
       return queue({ input: { kind: "text", text, context: context() } });
     },
     control(control: Control) {

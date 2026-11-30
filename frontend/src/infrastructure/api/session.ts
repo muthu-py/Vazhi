@@ -10,6 +10,11 @@ export interface Guidance {
   text: string;
   language: Language;
 }
+export interface TaskProgress {
+  current_step: number;
+  completed_steps: number;
+  total_steps: number;
+}
 export interface Task {
   task_id: string;
   workflow_id: string;
@@ -22,6 +27,8 @@ export interface Task {
   available_actions: Control[];
   recovery_trigger_ids: string[];
   dictation_cues?: Guidance[];
+  voice_commands?: string[];
+  progress?: TaskProgress;
   verification: {
     status: "sufficient" | "insufficient" | "uncertain" | "failed";
     provenance: "user_reported";
@@ -115,11 +122,31 @@ function guidance(value: unknown) {
       oneOf(value.language, languages))
   );
 }
+function isProgress(value: unknown, state: unknown) {
+  if (!record(value, 3)) return false;
+  const { current_step, completed_steps, total_steps } = value;
+  return (
+    version(current_step) &&
+    version(completed_steps) &&
+    version(total_steps) &&
+    current_step >= 1 &&
+    current_step <= total_steps &&
+    (state === "completed"
+      ? current_step === total_steps && completed_steps === total_steps
+      : completed_steps === current_step - 1)
+  );
+}
 function isTask(value: unknown) {
   if (value === null) return true;
   if (
     !record(value) ||
-    !record(value, Object.hasOwn(value, "dictation_cues") ? 12 : 11)
+    !record(
+      value,
+      11 +
+        Number(Object.hasOwn(value, "dictation_cues")) +
+        Number(Object.hasOwn(value, "voice_commands")) +
+        Number(Object.hasOwn(value, "progress")),
+    )
   )
     return false;
   const verification = value.verification;
@@ -129,6 +156,7 @@ function isTask(value: unknown) {
     version(value.workflow_version) &&
     oneOf(value.state, ["active", "paused", "completed", "cancelled"]) &&
     typeof value.current_step_id === "string" &&
+    (value.progress === undefined || isProgress(value.progress, value.state)) &&
     guidance(value.instruction) &&
     guidance(value.confirmation_prompt) &&
     (value.expected_response_id === null ||
@@ -143,6 +171,11 @@ function isTask(value: unknown) {
       (Array.isArray(value.dictation_cues) &&
         value.dictation_cues.every(
           (cue: unknown) => cue !== null && guidance(cue),
+        ))) &&
+    (value.voice_commands === undefined ||
+      (Array.isArray(value.voice_commands) &&
+        value.voice_commands.every(
+          (item: unknown) => typeof item === "string",
         ))) &&
     (verification === null ||
       (record(verification, 3) &&

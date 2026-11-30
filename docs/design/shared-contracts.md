@@ -7,7 +7,7 @@ LLD-D06–D09 reserve shared foundations for types with genuine consumers. Modul
 | CT-01 | Goal | M05 | Structured representation of the user's intended outcome |
 | CT-02 | Workflow | M06 | Definition of one supported task |
 | CT-03 | WorkflowStep | M06 | Individual action and expected outcome |
-| CT-04 | Task / Task Snapshot | M08 | Authoritative representation of task progress |
+| CT-04 | Task / Task Snapshot and Task Progress | M08 | Authoritative task state and read-only workflow ordinal, completed count and total count |
 | CT-05 | TaskState | M08 | Valid lifecycle states |
 | CT-06 | InteractionType | M04 | Classification of submitted input in conversation |
 | CT-07 | NavigationDecision | M07 | Proposed action, clarification or recovery |

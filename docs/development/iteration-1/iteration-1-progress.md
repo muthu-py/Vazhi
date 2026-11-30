@@ -4,6 +4,19 @@
 
 Count accepted items only. Work-item percentage is accepted items divided by 19 and does not represent effort. Count a phase after its items and exit criteria are accepted. Keep implementation status, human plan approval and human acceptance distinct. Record assignee, exact plan version, implementation and independent validation links, and blockers when assigned or observed. A dash means no entry recorded.
 
+## Corrective sprint under I1-DEV-07
+
+- **CR-01 · Accepted.** [Root-cause assessment and independent verdict](work-item-plans/cr-01-assessment.md).
+- **CR-02 · Accepted technically.** [Voice plan](work-item-plans/cr-02-voice-commands.md), [completion bar plan](work-item-plans/cr-02-progress-display.md), [implementation](reports/cr-02-implementation.md), and [independent validation](reports/cr-02-validation.md). Real Windows voice validation remains part of WI16.
+- **CR-03 · Accepted technically.** [Speech plan](work-item-plans/cr-03-multilingual-speech.md), [implementation](reports/cr-03-implementation.md), [independent validation](reports/cr-03-validation.md), and [audio provenance](speech-audio-provenance.md). Windows listening remains open.
+- **CR-04 · Accepted.** [Framer observations and architecture](work-item-plans/cr-04-framer-architecture.md) and [independent design validation](reports/cr-04-validation.md).
+- **CR-05 · Accepted technically.** [Seven-page plan](work-item-plans/cr-05-seven-pages.md), [implementation and visual comparison](reports/cr-05-implementation.md), and [independent validation](reports/cr-05-validation.md).
+- **CR-06 · Accepted technically.** [Integration plan](work-item-plans/cr-06-interaction-inventory.md), [interaction inventory](ui-interaction-inventory.md), and [independent validation](reports/cr-06-validation.md).
+- **CR-07 · Accepted technically.** [Regression plan](work-item-plans/cr-07-regression-verification.md), [implementation and results](reports/cr-07-implementation.md), and [independent validation](reports/cr-07-validation.md).
+- **CR-08 · Preparation accepted.** [Preparation plan](work-item-plans/cr-08-manual-preparation.md), [operator checklist](wi16-windows-checklist.md), [readiness evidence](reports/cr-08-implementation.md), and [independent validation](reports/cr-08-validation.md). [Corrective sprint report](corrective-sprint-report.md).
+
+## Original roadmap
+
 Allowed status values are `NOT STARTED`, `PLANNING`, `AWAITING APPROVAL`, `APPROVED`, `IN IMPLEMENTATION`, `IN VALIDATION`, `BLOCKED` and `ACCEPTED`. Approvals and acceptance require evidence. I1-DEV-05 allows a separate reviewer to give routine technical approval and acceptance within the delegated execution. Record whether each decision was human or delegated. Update the relevant row after each transition, and leave later plans for their eligible stage.
 
 | Phase | Accepted items | Phase status |
@@ -32,7 +45,7 @@ Allowed status values are `NOT STARTED`, `PLANNING`, `AWAITING APPROVAL`, `APPRO
 | 13 | I1-D | Frontend Interaction Coordination | ACCEPTED | Codex | [Draft 0.1](work-item-plans/13-frontend-interaction-coordination.md) | APPROVED · Independent reviewer | [Implementation](reports/13-interaction-implementation.md) | [Independent validation](reports/13-interaction-validation.md) | Real user-operated voice and external apps are downstream | ACCEPTED · Delegated technical verdict |
 | 14 | I1-E | M01 · Presentation | ACCEPTED | Codex | [Draft 0.1](module-plans/14-m01-presentation.md) | APPROVED · Independent reviewer | [Implementation](reports/14-m01-implementation.md) | [Independent validation](reports/14-m01-validation.md) | Host assistive technology and voice remain downstream | ACCEPTED · Delegated technical verdict |
 | 15 | I1-E | System Integration | ACCEPTED | Codex | [Draft 0.1](work-item-plans/15-system-integration.md) | APPROVED · Independent reviewer and owner-approved I1-DEV-06 | [Implementation](reports/15-system-integration-implementation.md) | [Independent validation](reports/15-system-integration-validation.md) | Manual actual app and voice validation goes to WI16 | ACCEPTED · Delegated technical verdict |
-| 16 | I1-E | Real Application Workflow Validation | BLOCKED | Codex and human operator | [Draft 0.1](work-item-plans/16-real-application-workflow-validation.md) | APPROVED · Independent reviewer under I1-DEV-05 | — | — | Awaiting operator results in real Gmail, Maps, Windows Wispr and audible browser speech | NOT ACCEPTED |
+| 16 | I1-E | Real Application Workflow Validation | BLOCKED | Codex and human operator | [Draft 0.1](work-item-plans/16-real-application-workflow-validation.md) | APPROVED · Independent reviewer under I1-DEV-05 | [Prepared walkthrough](wi16-windows-checklist.md) | [Preparation only](reports/cr-08-validation.md) | Awaiting real Gmail, Maps, Windows Wispr and microphone, audible speech and manual accessibility evidence | NOT ACCEPTED |
 | 17 | I1-F | System Testing | NOT STARTED | — | — | NOT REQUESTED | — | — | — | NOT ACCEPTED |
 | 18 | I1-F | Accessibility and Voice Validation | NOT STARTED | — | — | NOT REQUESTED | — | — | — | NOT ACCEPTED |
 | 19 | I1-F | Deployment Validation | NOT STARTED | — | — | NOT REQUESTED | — | — | — | NOT ACCEPTED |

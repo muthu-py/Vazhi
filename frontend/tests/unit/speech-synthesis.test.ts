@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 import {
   browserSpeechProvider,
   createSpeechController,
+  localSpeechFallback,
 } from "@/modules/speech_synthesis";
 import type { SpeechEvents, SpeechProvider } from "@/modules/speech_synthesis";
 
@@ -149,4 +150,89 @@ test("adapts browser voices, rate, events and cleanup without defaulting to anot
     expect.any(Function),
   );
   expect(browserSpeechProvider()).toBeNull();
+});
+
+test("uses the local clip for missing voices and browser startup errors", () => {
+  const fake = fixture();
+  const events: SpeechEvents[] = [];
+  const release = vi.fn();
+  const enqueue = vi.fn((next: SpeechEvents) => {
+    events.push(next);
+    return release;
+  });
+  const controller = createSpeechController(fake.provider, {
+    prepare: () => enqueue,
+  });
+  controller.speak({ ...instruction, language: "ta-IN" });
+  expect(fake.enqueue).not.toHaveBeenCalled();
+  events[0].start();
+  expect(controller.getSnapshot().status).toBe("speaking");
+  controller.speak(instruction);
+  expect(release).toHaveBeenCalledOnce();
+  fake.events[0].error();
+  expect(fake.cancel).toHaveBeenCalledOnce();
+  expect(enqueue).toHaveBeenCalledTimes(2);
+  fake.events[0].start();
+  expect(controller.getSnapshot().status).toBe("starting");
+  events[1].end();
+  expect(controller.getSnapshot().status).toBe("idle");
+  controller.speak(instruction);
+  fake.events[1].start();
+  fake.events[1].error();
+  expect(controller.getSnapshot().status).toBe("error");
+  expect(enqueue).toHaveBeenCalledTimes(2);
+});
+
+test("falls back when the browser starts neither playback nor an error", () => {
+  vi.useFakeTimers();
+  try {
+    const fake = fixture();
+    const enqueue = vi.fn(() => vi.fn());
+    const controller = createSpeechController(fake.provider, {
+      prepare: () => enqueue,
+    });
+    controller.speak(instruction);
+    vi.advanceTimersByTime(4000);
+    expect(fake.cancel).toHaveBeenCalledOnce();
+    expect(enqueue).toHaveBeenCalledOnce();
+    controller.dispose();
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("handles missing clips, autoplay rejection, repeat and interruption", async () => {
+  const audio = document.createElement("audio");
+  const play = vi
+    .spyOn(audio, "play")
+    .mockRejectedValueOnce(new DOMException("Activation required"))
+    .mockResolvedValue(undefined);
+  vi.spyOn(audio, "pause").mockImplementation(() => {});
+  vi.spyOn(audio, "load").mockImplementation(() => {});
+  const controller = createSpeechController(
+    null,
+    localSpeechFallback(() => audio),
+  );
+  controller.speak({ ...instruction, text: "unknown text" });
+  expect(controller.getSnapshot().status).toBe("unavailable");
+  expect(play).not.toHaveBeenCalled();
+  controller.speak(instruction);
+  await Promise.resolve();
+  expect(controller.getSnapshot().status).toBe("error");
+  expect(audio.getAttribute("src")).toBeNull();
+  controller.repeat();
+  expect(audio.getAttribute("src")).toMatch(/^\/assets\/speech\/\w{24}\.mp3$/);
+  expect(audio.playbackRate).toBe(0.8);
+  expect(controller.getSnapshot().status).toBe("starting");
+  audio.dispatchEvent(new Event("playing"));
+  expect(controller.getSnapshot().status).toBe("speaking");
+  controller.cancel();
+  audio.dispatchEvent(new Event("ended"));
+  expect(audio.getAttribute("src")).toBeNull();
+  expect(controller.getSnapshot().status).toBe("idle");
+  controller.repeat();
+  audio.dispatchEvent(new Event("error"));
+  expect(controller.getSnapshot().status).toBe("error");
+  controller.dispose();
 });

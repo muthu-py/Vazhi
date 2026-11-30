@@ -45,6 +45,7 @@ _CONTROLS = {
         "pause",
         "please pause",
         "stop for now",
+        "stop",
         "நிறுத்து",
         "இடை நிறுத்து",
         "रुको",
@@ -78,6 +79,9 @@ _CONTROLS = {
     TaskControl.REPEAT: (
         "repeat",
         "say again",
+        "repeat please",
+        "marubadiyum sollunga",
+        "phir se bolo",
         "please repeat",
         "one more time",
         "மீண்டும் சொல்லுங்கள்",
@@ -91,6 +95,14 @@ _CONTROLS = {
         "help",
         "help me",
         "please help",
+        "next step",
+        "i do not understand",
+        "i don't understand",
+        "something went wrong",
+        "புரியவில்லை",
+        "puriyala",
+        "समझ नहीं आया",
+        "samajh nahi aaya",
         "உதவி",
         "உதவி செய்யுங்கள்",
         "मदद",
@@ -103,6 +115,21 @@ _CONTROL_BY_ALIAS = {
     _normalize(alias): control for control, aliases in _CONTROLS.items() for alias in aliases
 }
 _AFFIRMATIONS = _aliases(
+    "done",
+    "i did it",
+    "completed",
+    "i completed this step",
+    "yes i have finished",
+    "முடிச்சிட்டேன்",
+    "செய்து முடித்தேன்",
+    "mudichiten",
+    "mudinjiduchu",
+    "aayiduchu",
+    "हो गया",
+    "कर लिया",
+    "ho gaya",
+    "kar diya",
+    "maine kar liya",
     "yes",
     "yeah",
     "okay",
@@ -199,7 +226,15 @@ class ConversationService:
         pending = state.pending_question
         if pending is not None:
             if pending.kind is PendingQuestionKind.CONFIRMATION:
-                if normalized in _AFFIRMATIONS:
+                visible_text = unicodedata.normalize("NFKC", submitted_text)
+                if (
+                    normalized in _AFFIRMATIONS
+                    and not any(
+                        character == '"' or unicodedata.category(character) in {"Pi", "Pf"}
+                        for character in visible_text
+                    )
+                    and not visible_text.strip().startswith("'")
+                ):
                     return ConversationResult(
                         state,
                         InteractionType.CONFIRMATION,
@@ -302,6 +337,24 @@ class ConversationService:
     @staticmethod
     def expect_confirmation(identifier: str) -> ConversationState:
         return ConversationState(PendingQuestion(PendingQuestionKind.CONFIRMATION, identifier))
+
+    @staticmethod
+    def voice_commands(state: ConversationState, task_state: TaskState) -> tuple[str, ...]:
+        if task_state is TaskState.ACTIVE:
+            controls = {TaskControl.PAUSE, TaskControl.CANCEL, TaskControl.REPEAT, TaskControl.HELP}
+        elif task_state is TaskState.PAUSED:
+            controls = {TaskControl.RESUME, TaskControl.CANCEL}
+        else:
+            return ()
+        aliases = {alias for alias, control in _CONTROL_BY_ALIAS.items() if control in controls}
+        pending = state.pending_question
+        if (
+            task_state is TaskState.ACTIVE
+            and pending
+            and pending.kind is PendingQuestionKind.CONFIRMATION
+        ):
+            aliases.update(_AFFIRMATIONS | _NEGATIONS)
+        return tuple(sorted(aliases))
 
     @staticmethod
     def resolve_pending_question(

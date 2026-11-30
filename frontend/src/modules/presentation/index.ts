@@ -1,2 +1,2 @@
 export { FoundationPage } from "./pages/FoundationPage";
-export { AssistantPage } from "./pages/AssistantPage";
+export { ProductPage, productRoutes } from "./pages/ProductPage";

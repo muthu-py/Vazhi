@@ -25,6 +25,12 @@ export interface SpeechProvider {
   cancel(): void;
 }
 
+type Playback = (events: SpeechEvents) => () => void;
+
+export interface SpeechFallback {
+  prepare(request: SpeechRequest): Playback | null;
+}
+
 export type SpeechStatus =
   "idle" | "starting" | "speaking" | "unavailable" | "error";
 
@@ -33,7 +39,10 @@ export interface SpeechSnapshot {
   languages: readonly string[];
 }
 
-export function createSpeechController(provider: SpeechProvider | null) {
+export function createSpeechController(
+  provider: SpeechProvider | null,
+  fallback?: SpeechFallback,
+) {
   const subscribers = new Set<() => void>();
   let last: SpeechRequest | null = null;
   let detach: (() => void) | undefined;
@@ -59,7 +68,54 @@ export function createSpeechController(provider: SpeechProvider | null) {
     const release = detach;
     detach = undefined;
     release();
-    provider?.cancel();
+  }
+
+  function play(enqueue: Playback, onStartupError?: () => void) {
+    const current = ++generation;
+    publish("starting");
+    if (current !== generation) return;
+    let started = false;
+    let enqueuing = true;
+    let settled: "idle" | "error" | undefined;
+    const timeout = setTimeout(() => finish("error"), 4000);
+
+    function finish(status: "idle" | "error") {
+      if (current !== generation || disposed) return;
+      if (enqueuing) {
+        settled ??= status;
+        return;
+      }
+      clearTimeout(timeout);
+      generation += 1;
+      const release = detach;
+      detach = undefined;
+      release?.();
+      if (status === "error" && !started && onStartupError) onStartupError();
+      else publish(status);
+    }
+
+    try {
+      const release = enqueue({
+        start: () => {
+          if (current !== generation || settled) return;
+          started = true;
+          clearTimeout(timeout);
+          publish("speaking");
+        },
+        end: () => finish("idle"),
+        error: () => finish("error"),
+      });
+      const cleanup = () => {
+        clearTimeout(timeout);
+        release();
+      };
+      if (current === generation) detach = cleanup;
+      else cleanup();
+    } catch {
+      finish("error");
+    }
+    enqueuing = false;
+    if (settled) finish(settled);
   }
 
   function speak(request: SpeechRequest) {
@@ -82,35 +138,32 @@ export function createSpeechController(provider: SpeechProvider | null) {
     const voice =
       voices.find(({ lang }) => lang.toLowerCase() === language) ??
       voices.find(({ lang }) => lang.toLowerCase().split("-")[0] === primary);
+    function playClip(missing: "unavailable" | "error") {
+      const clip = fallback?.prepare(request);
+      if (clip) play(clip);
+      else publish(missing);
+    }
     if (!provider || !voice) {
-      publish("unavailable");
+      playClip("unavailable");
       return;
     }
 
-    const current = generation;
-    publish("starting");
-    if (current !== generation) return;
-    function finish(status: "idle" | "error") {
-      if (current !== generation || disposed) return;
-      generation += 1;
-      const release = detach;
-      detach = undefined;
-      release?.();
-      publish(status);
-    }
-    try {
-      const release = provider.enqueue(request, voice, {
-        start: () => {
-          if (current === generation) publish("speaking");
-        },
-        end: () => finish("idle"),
-        error: () => finish("error"),
-      });
-      if (current === generation) detach = release;
-      else release();
-    } catch {
-      finish("error");
-    }
+    play(
+      (events) => {
+        let release: () => void;
+        try {
+          release = provider.enqueue(request, voice, events);
+        } catch (error) {
+          provider.cancel();
+          throw error;
+        }
+        return () => {
+          release();
+          provider.cancel();
+        };
+      },
+      () => playClip("error"),
+    );
   }
 
   return {

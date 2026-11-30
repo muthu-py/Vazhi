@@ -1,12 +1,14 @@
 .vazhi-assistant {
-  --paper: #f0f7fa;
+  --paper: #fff;
   --panel: #fff;
-  --ink: #122d42;
-  --muted: #3d5667;
-  --stroke: #637985;
-  --accent: #17476c;
+  --ink: #173127;
+  --muted: #42574f;
+  --stroke: #687b72;
+  --line: #dce5df;
+  --accent: #2d6846;
   --on-accent: #fff;
-  --soft: #e4eff5;
+  --soft: #eaf5ee;
+  --ring: #d7eddf;
   min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
@@ -18,15 +20,22 @@
   --ink: #000;
   --muted: #000;
   --stroke: #000;
+  --line: #000;
   --accent: #000;
   --soft: #efefef;
+  --ring: #ddd;
 }
 
 .vazhi-page {
-  width: min(100%, 54rem);
+  width: min(100%, 67rem);
   margin-inline: auto;
-  padding: clamp(1rem, 5vw, 3rem);
+  padding: clamp(1.25rem, 3.2vw, 2rem);
+  padding-block: clamp(2rem, 4vw, 3.75rem) 4rem;
   overflow-wrap: anywhere;
+}
+
+.vazhi-page.vazhi-narrow {
+  width: min(100%, 59rem);
 }
 
 .vazhi-header,
@@ -41,10 +50,54 @@
 .vazhi-task {
   justify-content: space-between;
 }
-.vazhi-header h1 {
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  font-weight: 725;
+.vazhi-header {
+  padding-inline: clamp(1.25rem, 4vw, 2.25rem);
+  padding-block: 0.4rem;
+  gap: 0 1rem;
+}
+.vazhi-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  max-width: 100%;
+}
+.vazhi-header nav a,
+.vazhi-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  font-weight: 680;
+}
+.vazhi-header nav a {
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.65rem;
+}
+.vazhi-header nav a[aria-current="page"],
+.vazhi-header nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.vazhi-brand {
+  gap: 0.45rem;
+  color: var(--accent);
+  font-size: 1.7rem;
   letter-spacing: -0.035em;
+}
+.vazhi-page-heading {
+  margin-bottom: 1.45rem;
+}
+.vazhi-page h1 {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+.vazhi-page-heading p {
+  margin-top: 1rem;
+  font-size: 22px;
+  color: var(--muted);
+  line-height: 1.42;
 }
 .vazhi-page h2 {
   font-size: clamp(1.5rem, 4vw, 2.1rem);
@@ -57,22 +110,141 @@
   margin-block: 0.4rem 1rem;
 }
 .vazhi-status:empty {
-  margin-block: 0 1rem;
+  margin: 0;
 }
-.vazhi-welcome,
+.vazhi-card,
 .vazhi-guidance,
-.vazhi-composer,
 .vazhi-notice {
   background: var(--panel);
-  border: 1px solid var(--stroke);
-  border-radius: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
   padding: clamp(1rem, 4vw, 2rem);
   margin-block-end: 1rem;
 }
-.vazhi-welcome p {
-  max-width: 42rem;
+.vazhi-card > p {
+  margin-block: 0.6rem 1rem;
   font-size: 22px;
-  margin-block: 1rem 1.5rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.vazhi-tinted {
+  background: var(--soft);
+}
+.vazhi-hero {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.vazhi-hero h2 {
+  color: var(--accent);
+}
+.vazhi-shortcuts h2 {
+  margin-bottom: 1rem;
+}
+.vazhi-shortcut-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vazhi-shortcut-grid .vazhi-card {
+  margin: 0;
+}
+.vazhi-shortcut-grid button:not(:disabled) {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 670;
+}
+.vazhi-shortcut-grid h3 {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 720;
+}
+.vazhi-composer {
+  margin-block: 1rem;
+  padding: clamp(0.75rem, 3vw, 1.4rem);
+  border-radius: 1rem;
+  background: var(--soft);
+}
+.vazhi-composer textarea {
+  background: var(--panel);
+}
+.vazhi-mic-area {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-block: 1rem;
+  border-radius: 1.35rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-align: center;
+}
+.vazhi-assistant .vazhi-mic {
+  width: clamp(6rem, 24vw, 9.5rem);
+  height: clamp(6rem, 24vw, 9.5rem);
+  display: grid;
+  place-items: center;
+  border: 0.45rem solid var(--ring);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+[data-page="assistant"] .vazhi-mic {
+  width: min(10.75rem, 56vw);
+  height: min(10.75rem, 56vw);
+}
+.vazhi-assistant .vazhi-mic:hover:not(:disabled) {
+  background: var(--ink);
+}
+.vazhi-mic-area[data-active="true"] .vazhi-mic {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.25rem;
+}
+.vazhi-mic-symbol {
+  position: relative;
+  display: block;
+  width: 2.15rem;
+  height: 2rem;
+  margin-top: 0.55rem;
+  border: 0.23rem solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 1.2rem 1.2rem;
+}
+.vazhi-mic-symbol::before,
+.vazhi-mic-symbol::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  content: "";
+}
+.vazhi-mic-symbol::before {
+  width: 1.05rem;
+  height: 1.9rem;
+  border: 0.2rem solid currentColor;
+  border-radius: 1rem;
+  inset-block-start: -0.55rem;
+}
+.vazhi-mic-symbol::after {
+  width: 0.24rem;
+  height: 0.55rem;
+  border-radius: 1rem;
+  background: currentColor;
+  inset-block-end: -0.55rem;
+}
+.vazhi-transcript {
+  color: var(--ink);
+  font-size: 22px;
+}
+.vazhi-success {
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+}
+.vazhi-success-mark {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  margin: 0 auto 1rem;
+  background: var(--ring);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 2.5rem;
 }
 .vazhi-task {
   color: var(--muted);
@@ -85,6 +257,38 @@
   padding: 0.25rem 0.65rem;
   border-radius: 0.4rem;
 }
+.vazhi-progress {
+  margin-block: 0.65rem 1rem;
+}
+.vazhi-progress p {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 650;
+}
+.vazhi-progress progress {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  margin-top: 0.4rem;
+  accent-color: var(--accent);
+  appearance: none;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  border-radius: 1rem;
+  background: var(--ring);
+}
+.vazhi-progress progress::-webkit-progress-bar {
+  background: var(--ring);
+}
+.vazhi-progress progress::-webkit-progress-value {
+  border-radius: 1rem;
+  background: var(--accent);
+}
+.vazhi-progress progress::-moz-progress-bar {
+  border-radius: 1rem;
+  background: var(--accent);
+}
 .vazhi-instruction {
   margin-block: 0.65rem 1rem;
   line-height: 1.48;
@@ -92,46 +296,49 @@
 .vazhi-instruction p + p {
   margin-top: 0.75rem;
 }
+.vazhi-task-instruction {
+  font-weight: 670;
+}
 .vazhi-prompt {
   font-size: 22px;
   margin-block: 0 0.75rem;
 }
 .vazhi-assistant button,
 .vazhi-assistant select,
-.vazhi-assistant summary {
+.vazhi-assistant summary,
+.vazhi-button {
   min-height: 56px;
   min-width: 56px;
   max-width: 100%;
   border: 1px solid var(--stroke);
-  border-radius: 0.55rem;
-  padding: 0.55rem 0.8rem;
+  border-radius: 0.8rem;
+  padding: 0.6rem 0.95rem;
   background: var(--panel);
   color: var(--ink);
   cursor: pointer;
   text-align: start;
 }
+.vazhi-button {
+  display: inline-flex;
+  align-items: center;
+}
 .vazhi-assistant button:hover:not(:disabled),
-.vazhi-assistant summary:hover {
+.vazhi-assistant summary:hover,
+.vazhi-button:hover {
   background: var(--soft);
 }
 .vazhi-assistant button:disabled {
   cursor: default;
   background: var(--soft);
 }
-.vazhi-assistant button.vazhi-primary:not(:disabled) {
+.vazhi-assistant .vazhi-primary:not(:disabled) {
   background: var(--accent);
   color: var(--on-accent);
   border-color: var(--accent);
   font-weight: 700;
 }
-.vazhi-assistant button.vazhi-primary:hover:not(:disabled) {
+.vazhi-assistant .vazhi-primary:hover:not(:disabled) {
   text-decoration: underline;
-}
-.vazhi-assistant button.vazhi-focus {
-  min-width: 80px;
-  min-height: 80px;
-  margin-bottom: 1rem;
-  font-weight: 650;
 }
 .vazhi-assistant
   :where(a, button, textarea, input, select, summary):focus-visible {
@@ -151,22 +358,25 @@
   transform: none;
   z-index: 2;
 }
-.vazhi-preferences {
-  width: min(100%, 22rem);
-}
 .vazhi-assistant summary {
   width: fit-content;
 }
 .vazhi-options {
   display: grid;
-  gap: 0.55rem;
-  margin-top: 0.65rem;
+  gap: 0.8rem;
+  margin-block: 1rem;
+}
+.vazhi-options .vazhi-card {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
 }
 .vazhi-options label {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
 }
 .vazhi-check {
   min-height: 56px;
@@ -182,13 +392,32 @@
 .vazhi-notice .vazhi-actions {
   margin-top: 0.75rem;
 }
-.vazhi-last {
-  white-space: pre-wrap;
-  margin-bottom: 1rem;
-  color: var(--muted);
-}
 .vazhi-end {
-  margin-bottom: 1rem;
+  margin-block: 1rem;
+}
+.vazhi-last {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+@media (width <= 38rem) {
+  .vazhi-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .vazhi-header nav a:first-child {
+    padding-inline-start: 0;
+  }
+  .vazhi-shortcut-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .vazhi-progress progress {
+    appearance: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

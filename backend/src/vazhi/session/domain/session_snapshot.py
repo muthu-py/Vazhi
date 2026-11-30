@@ -6,7 +6,7 @@ from datetime import datetime
 from vazhi.modules.conversation.public import ConversationRoute, ConversationState, InteractionType
 from vazhi.modules.guidance.public import GuidanceInstruction
 from vazhi.modules.step_verification.public import VerificationResult
-from vazhi.modules.task_orchestration.public import TaskSnapshot
+from vazhi.modules.task_orchestration.public import TaskProgress, TaskSnapshot
 from vazhi.modules.user_preferences.public import UserPreferences
 
 
@@ -25,6 +25,8 @@ class SessionSnapshot:
     verification: VerificationResult | None = None
     recovery_trigger_ids: tuple[str, ...] = ()
     dictation_cues: tuple[GuidanceInstruction, ...] = ()
+    voice_commands: tuple[str, ...] = ()
+    progress: TaskProgress | None = None
 
 
 @dataclass(frozen=True, slots=True)

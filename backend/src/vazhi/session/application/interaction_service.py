@@ -192,6 +192,8 @@ class InteractionService:
             verification=verification,
             recovery_trigger_ids=self._tasks.recovery_trigger_ids(task),
             dictation_cues=self._tasks.dictation_cues(task, language),
+            voice_commands=self._conversation.voice_commands(conversation, task.state),
+            progress=self._tasks.progress(task),
         )
 
     @staticmethod

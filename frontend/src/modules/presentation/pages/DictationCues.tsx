@@ -26,12 +26,14 @@ export function DictationCues({
   cues,
   language,
   size,
+  speechDisabled = false,
   onSpeak,
   onNavigate,
 }: {
   cues: Guidance[];
   language: Language;
   size: number;
+  speechDisabled?: boolean;
   onSpeak: (cue: number) => void;
   onNavigate: () => void;
 }) {
@@ -63,7 +65,9 @@ export function DictationCues({
         <button disabled={index === cues.length - 1} onClick={() => move(1)}>
           {words.next}
         </button>
-        <button onClick={() => onSpeak(index)}>{words.listen}</button>
+        <button disabled={speechDisabled} onClick={() => onSpeak(index)}>
+          {words.listen}
+        </button>
       </div>
     </details>
   );
