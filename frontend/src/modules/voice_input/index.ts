@@ -3,6 +3,7 @@ export type { VoiceInputCopy } from "./VoiceInput";
 export {
   beginVoiceCommand,
   browserCommandProvider,
+  continuousBrowserCommandProvider,
   matchesVoiceCommand,
 } from "./voice-command";
 export type {
@@ -10,3 +11,8 @@ export type {
   CaptureStatus,
   CommandProvider,
 } from "./voice-command";
+export { useContinuousCapture } from "./use-continuous-capture";
+export type {
+  ContinuousCaptureOptions,
+  ContinuousCaptureHandle,
+} from "./use-continuous-capture";

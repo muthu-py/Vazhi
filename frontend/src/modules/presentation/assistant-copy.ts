@@ -60,6 +60,15 @@ const en = {
   destination: "destination",
   origin: "starting point",
   routes: "routes",
+  keepListening: "Keep Vazhi listening",
+  stopListening: "Stop listening",
+  listeningBadge: "🎤 Listening for your voice…",
+  listeningHint:
+    "Keep this window open (snap it to the side). Say your command in Gmail or Maps — Vazhi will hear you.",
+  listeningUnavailable:
+    'Always-on voice is not available in this browser. Use "Speak a command" instead.',
+  listeningDenied:
+    "Microphone access was denied. Allow it in browser settings, then try again.",
 };
 
 const ta: typeof en = {
@@ -122,6 +131,15 @@ const ta: typeof en = {
   destination: "செல்லும் இடம்",
   origin: "புறப்படும் இடம்",
   routes: "வழிகள்",
+  keepListening: "வழி எப்போதும் கேட்கட்டும்",
+  stopListening: "கேட்பதை நிறுத்துங்கள்",
+  listeningBadge: "🎤 உங்கள் குரலுக்காகக் காத்திருக்கிறது…",
+  listeningHint:
+    "இந்த சாளரத்தை திறந்து வைத்திருங்கள். Gmail அல்லது Maps-இல் உங்கள் கட்டளையைச் சொல்லுங்கள் — வழி கேட்கும்.",
+  listeningUnavailable:
+    "இந்த உலாவியில் எப்போதும் கேட்கும் குரல் வசதி கிடைக்கவில்லை. பதிலாக 'கட்டளையைச் சொல்லுங்கள்' பயன்படுத்துங்கள்.",
+  listeningDenied:
+    "ஒலிவாங்கி அனுமதி மறுக்கப்பட்டது. உலாவி அமைப்புகளில் அனுமதி கொடுத்து மீண்டும் முயலுங்கள்.",
 };
 
 const hi: typeof en = {
@@ -183,6 +201,15 @@ const hi: typeof en = {
   destination: "मंज़िल",
   origin: "निकलने की जगह",
   routes: "रास्ते",
+  keepListening: "Vazhi को सुनते रहने दें",
+  stopListening: "सुनना बंद करें",
+  listeningBadge: "🎤 आपकी आवाज़ के लिए सुन रहे हैं…",
+  listeningHint:
+    "यह विंडो खुली रखें (बाजू में snap करें)। Gmail या Maps में अपना आदेश बोलें — Vazhi सुन लेगा।",
+  listeningUnavailable:
+    "इस ब्राउज़र में हमेशा सुनने की सुविधा उपलब्ध नहीं है। इसके बजाय 'आदेश बोलें' इस्तेमाल करें।",
+  listeningDenied:
+    "माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें, फिर दोबारा कोशिश करें।",
 };
 
 export const assistantCopy: Record<Language, typeof en> = {

@@ -7,6 +7,7 @@ import type {
   Task,
 } from "@/modules/interaction";
 import type { AssistantCopy } from "../assistant-copy";
+import { AlwaysListeningToggle } from "./AlwaysListeningToggle";
 import { DictationCues } from "./DictationCues";
 import { commandLabel } from "./use-command-capture";
 
@@ -222,6 +223,15 @@ export function TaskPanel({
           speechDisabled={disabled || confirmCancel}
           onSpeak={interaction.speakCue}
           onNavigate={interaction.interrupt}
+        />
+      )}
+      {task.state === "active" && !!task.voice_commands?.length && (
+        <AlwaysListeningToggle
+          session={session}
+          interaction={interaction}
+          copy={copy}
+          disabled={disabled || confirmCancel}
+          onCommand={() => onReply(copy.confirm)}
         />
       )}
       {response && !confirmCancel && (

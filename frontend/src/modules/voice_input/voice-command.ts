@@ -163,3 +163,59 @@ export function browserCommandProvider(host: object): CommandProvider | null {
     },
   };
 }
+
+/**
+ * A continuous voice-command provider that keeps the microphone open across
+ * utterances and does NOT require the `processLocally` extension.
+ *
+ * Use this for the "always listening" mode so the user can say a command
+ * while Vazhi is minimised / snapped to a side window without switching back.
+ *
+ * Returns null when SpeechRecognition is entirely unavailable.
+ */
+export function continuousBrowserCommandProvider(
+  host: object,
+): CommandProvider | null {
+  const { SpeechRecognition, webkitSpeechRecognition } =
+    host as RecognitionHost;
+  const Constructor = SpeechRecognition ?? webkitSpeechRecognition;
+  if (!Constructor) return null;
+  return {
+    start(language, events) {
+      const recognition = new Constructor();
+      recognition.lang = language;
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onstart = events.start;
+      recognition.onend = events.end;
+      recognition.onerror = ({ error }) => events.error(error);
+      recognition.onresult = ({ results, resultIndex }) => {
+        for (let index = resultIndex; index < results.length; index += 1) {
+          const result = results[index];
+          const candidate = result?.[0];
+          if (result?.isFinal && candidate)
+            events.result(candidate.transcript, candidate.confidence);
+        }
+      };
+      const release = () => {
+        recognition.onstart = null;
+        recognition.onend = null;
+        recognition.onerror = null;
+        recognition.onresult = null;
+        try {
+          recognition.abort();
+        } catch {
+          /* The browser may have already released the microphone. */
+        }
+      };
+      try {
+        recognition.start();
+      } catch (error) {
+        release();
+        throw error;
+      }
+      return release;
+    },
+  };
+}
