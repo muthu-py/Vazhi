@@ -52,11 +52,11 @@ flowchart LR
 
 ## M04 · Conversation Management
 
-**Allocation and domain.** Backend, Conversation and intent. **Location.** `modules/conversation/` under `backend/src/vazhi/`. **Requirement group.** FR-04. **Status.** Planned.
+**Allocation and domain.** Backend, Conversation and intent. **Location.** `modules/conversation/` under `backend/src/vazhi/`. **Requirement group.** FR-04. **Status.** P0 policy accepted after independent validation. Session/API wiring remains work item 10.
 
 **Responsibility.** Route goals, confirmations and controls according to the active turn. **Boundary.** Excludes direct task progression, workflow definition and storage implementation.
 
-**Inputs.** Submitted input and current conversational expectations. **Outputs.** Typed interaction classification and next coordination request. **Collaborators.** Session, M05 and M08. **Logical state.** Pending questions and conversation context.
+**Inputs.** Explicitly submitted input and current typed conversational/task context. **Outputs.** Typed interaction classification and coordination result. **Collaborators.** Session, M05 and M08 through public contracts. **Logical state.** Typed pending question only; no raw turn retention.
 
 **Evolution.** Open-ended context-aware conversation.
 
@@ -72,7 +72,7 @@ flowchart LR
 
 ## M06 · Workflow Definition
 
-**Allocation and domain.** Backend, Task guidance. **Location.** `modules/workflow_definition/` under `backend/src/vazhi/`. **Requirement group.** FR-06. **Status.** Planned.
+**Allocation and domain.** Backend, Task guidance. **Location.** `modules/workflow_definition/` under `backend/src/vazhi/`. **Requirement group.** FR-06. **Status.** Accepted. Real Gmail/Maps operation remains for integrated use-case validation.
 
 **Responsibility.** Validate JSON definitions for Gmail and Maps and expose static workflow knowledge. **Boundary.** Excludes conversation execution, progression and guidance rendering.
 
@@ -82,31 +82,31 @@ flowchart LR
 
 ## M07 · Navigation Intelligence
 
-**Allocation and domain.** Backend, Task guidance. **Location.** `modules/navigation/` under `backend/src/vazhi/`. **Requirement group.** FR-07. **Status.** Planned.
+**Allocation and domain.** Backend, Task guidance. **Location.** `modules/navigation/` under `backend/src/vazhi/`. **Requirement group.** FR-07. **Status.** P0 policy implemented; independent validation and owner acceptance pending.
 
 **Responsibility.** Use deterministic rules and predefined recovery routes. **Boundary.** Excludes task mutation, repository lookup or orchestration internals.
 
-**Inputs.** Validated workflow, current task context and relevant report/evidence. **Outputs.** Next decision, clarification or recovery proposal. **Collaborators.** M08 and later M13. **Logical state.** Decision policy; M08 retains required results.
+**Inputs.** Validated M06 workflow and caller-normalized current-step signal. **Outputs.** Next decision, clarification or recovery proposal. **Collaborators.** M08 and later M13. **Logical state.** Decision policy; M08 retains required results. **Status.** P0 policy implemented and accepted after independent validation.
 
 **Evolution.** Screen-grounded/hybrid reasoning with verified policy boundaries.
 
 ## M08 · Task Orchestration
 
-**Allocation and domain.** Backend, Task guidance. **Location.** `modules/task_orchestration/` under `backend/src/vazhi/`. **Requirement group.** FR-08. **Status.** Planned.
+**Allocation and domain.** Backend, Task guidance. **Location.** `modules/task_orchestration/` under `backend/src/vazhi/`. **Requirement group.** FR-08. **Status.** P0 orchestration policy implemented and accepted after automated verification and independent validation; Session integration is work item 10.
 
 **Responsibility.** Enforce one active task and authorize transitions or completion. **Boundary.** Excludes transcription, choosing verification evidence policy or physical session storage.
 
-**Inputs.** Goal, workflow, task context, interaction and evidence. **Outputs.** Task snapshot, status/progression and coordinated guidance. **Collaborators.** M04, M06, M07, M09 and M10. **Logical state.** Authoritative active task, current instruction and lifecycle.
+**Inputs.** M05 goal result, M06 workflow, M09 evidence report, and typed controls. **Outputs.** Candidate task snapshot, navigation/verification result, and M10 guidance. **Collaborators.** M04, M05, M06, M07, M09, M10. **Logical state.** Authoritative task lifecycle and progression policy; Session owns physical snapshot storage and commit.
 
 **Evolution.** Restore permitted task progress across restarts.
 
 ## M09 · Step Verification
 
-**Allocation and domain.** Backend, Task guidance. **Location.** `modules/step_verification/` under `backend/src/vazhi/`. **Requirement group.** FR-09. **Status.** Planned.
+**Allocation and domain.** Backend, Task guidance. **Location.** `modules/step_verification/` under `backend/src/vazhi/`. **Requirement group.** FR-09. **Status.** P0 user-reported evidence policy implemented; independent validation and owner acceptance pending.
 
 **Responsibility.** Assess user reports and reject invalid or insufficient confirmation. **Boundary.** Excludes task mutation and assertions of independent observation from user reports.
 
-**Inputs.** Expected outcome and supplied evidence. **Outputs.** VerificationResult with evidence provenance. **Collaborators.** M08 and later M13. **Logical state.** Evidence evaluation policy; M08 retains required results.
+**Inputs.** Validated M06 workflow and canonical user-reported outcome/trigger identifier. **Outputs.** VerificationResult with user-reported provenance. **Collaborators.** M08 and later M13. **Logical state.** Evidence evaluation policy; M08 retains required results. **Status.** P0 user-reported evidence policy implemented and accepted after independent validation.
 
 **Evolution.** Screen evidence and hybrid verification.
 
@@ -114,19 +114,19 @@ flowchart LR
 
 **Allocation and domain.** Backend, Task guidance. **Location.** `modules/guidance/` under `backend/src/vazhi/`. **Requirement group.** FR-10. **Status.** Planned.
 
-**Responsibility.** Generate one understandable action, clarification, recovery or completion acknowledgement. **Boundary.** Excludes speech playback and control of external applications.
+**Responsibility.** Render one deterministic localized action, clarification, recovery, completion acknowledgement or M11 dictation cue from static English, Tamil and Hindi templates. **Boundary.** Excludes speech playback and control of external applications.
 
-**Inputs.** Navigation decision, preferences and external-field context. **Outputs.** Localized GuidanceInstruction and expected response. **Collaborators.** M08, M11 and M14 parameters. **Logical state.** Instruction generation/templates; M08 owns current instruction.
+**Inputs.** Validated M06 action key, M11 field/action keys, M14 language, variant, and optional expected response identifier. **Outputs.** One localized GuidanceInstruction with resolved language and unchanged response identifier. **Collaborators.** M08, M11 and M14. **Logical state.** Stateless template rendering; M08 owns current instruction. **Status.** P0 static renderer implemented and accepted after independent code/contract validation and owner acceptance. P1 verbosity adaptation and P2 dynamic generation remain deferred.
 
 **Evolution.** Preference-sensitive and context-aware generation.
 
 ## M11 · Dictation Assistance
 
-**Allocation and domain.** Backend, Task guidance. **Location.** `modules/dictation_assistance/` under `backend/src/vazhi/`. **Requirement group.** FR-11. **Status.** Planned.
+**Allocation and domain.** Backend, Task guidance. **Location.** `modules/dictation_assistance/` under `backend/src/vazhi/`. **Requirement group.** FR-11. **Status.** P0 structured field/action guidance implemented; independent validation and owner acceptance pending.
 
 **Responsibility.** Guide focus, dictation, review and corrections in Gmail or Maps. **Boundary.** Excludes wispr API calls, host control or collecting dictated content.
 
-**Inputs.** Expected field and workflow context. **Outputs.** Instructions for manually using Wispr in an external field. **Collaborators.** M10 and user-operated Wispr. **Logical state.** Localized resources, no message store.
+**Inputs.** Validated M06 workflow and current step. **Outputs.** Field-specific ordered action keys for M10 to localize. **Collaborators.** M10 and user-operated Wispr. **Logical state.** Stateless field/action policy, no message store.
 
 **Evolution.** Optional screen-aware verification using approved evidence.
 
@@ -152,7 +152,7 @@ flowchart LR
 
 ## M14 · User Preferences
 
-**Allocation and domain.** Shared (backend authority), User adaptation. **Location.** `modules/user_preferences/` under `frontend/src/` and `backend/src/vazhi/`. **Requirement group.** FR-14. **Status.** Planned.
+**Allocation and domain.** Shared (backend authority), User adaptation. **Location.** `modules/user_preferences/` under `frontend/src/` and `backend/src/vazhi/`. **Requirement group.** FR-14. **Status.** Backend preference defaults and validation implemented; session/API integration and frontend projection remain pending.
 
 **Responsibility.** Validate changes and synchronize client presentation and playback. **Boundary.** Excludes task rules, user authentication and client-owned business state.
 

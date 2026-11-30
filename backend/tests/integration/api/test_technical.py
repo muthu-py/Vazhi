@@ -7,6 +7,7 @@ from pytest import CaptureFixture, MonkeyPatch
 
 from vazhi.bootstrap.application import create_app
 from vazhi.core.config.settings import Settings
+from vazhi.modules.workflow_definition.public import WorkflowDefinitionError
 
 
 def test_default_settings(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
@@ -35,10 +36,31 @@ async def test_health_and_readiness_during_lifespan(capsys: CaptureFixture[str])
         assert (readiness.status_code, readiness.json()) == (200, {"status": "ready"})
         assert health.headers["cache-control"] == "no-store"
         assert readiness.headers["cache-control"] == "no-store"
+        assert [
+            workflow.workflow_id
+            for workflow in app.state.workflow_catalogue.list_supported_workflows()
+        ] == ["gmail.send_email", "maps.public_transport"]
 
     events = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
     assert [event["event"] for event in events] == ["application_started", "application_stopped"]
     assert all(event["level"] == "info" for event in events)
+
+
+@pytest.mark.asyncio
+async def test_invalid_workflow_catalogue_prevents_startup(monkeypatch: MonkeyPatch) -> None:
+    def fail_to_load_catalogue() -> None:
+        raise WorkflowDefinitionError("invalid packaged workflow")
+
+    monkeypatch.setattr(
+        "vazhi.bootstrap.application.load_workflow_catalogue", fail_to_load_catalogue
+    )
+    app = create_app()
+
+    with pytest.raises(WorkflowDefinitionError, match="invalid packaged workflow"):
+        async with app.router.lifespan_context(app):
+            pytest.fail("Application should not start with invalid workflow definitions")
+
+    assert app.state.ready is False
 
 
 @pytest.mark.asyncio

@@ -1,0 +1,101 @@
+{
+  "actions": {
+    "open_gmail": {
+      "standard": "जीमेल खोलें।",
+      "simplified": "जीमेल खोलिए।"
+    },
+    "compose_email": {
+      "standard": "नया ईमेल लिखने के लिए ‘Compose’ बटन दबाएँ।",
+      "simplified": "‘Compose’ बटन दबाइए।"
+    },
+    "enter_recipient": {
+      "standard": "‘To’ वाले खाने में प्राप्तकर्ता का ईमेल पता लिखें।",
+      "simplified": "‘To’ वाले खाने में जिसे ईमेल भेजना है, उसका ईमेल पता लिखिए।"
+    },
+    "enter_subject": {
+      "standard": "ईमेल का विषय लिखें।",
+      "simplified": "ईमेल किस बारे में है, वह लिखिए।"
+    },
+    "enter_message": {
+      "standard": "संदेश लिखने वाली जगह पर अपना संदेश लिखें।",
+      "simplified": "जो संदेश भेजना है, वह लिखिए।"
+    },
+    "review_email_details": {
+      "standard": "ईमेल का पता, विषय और संदेश सही हैं या नहीं, जाँच लें।",
+      "simplified": "देखिए कि ईमेल का पता, विषय और संदेश सब सही हैं।"
+    },
+    "send_email_manually": {
+      "standard": "सब कुछ सही होने पर ‘Send’ बटन दबाएँ।",
+      "simplified": "सब सही है तो ‘Send’ बटन दबाइए।"
+    },
+    "check_sent_notification": {
+      "standard": "देखें कि ईमेल सफलतापूर्वक भेजा गया है या नहीं।",
+      "simplified": "देखिए कि ईमेल भेजा गया है या नहीं।"
+    },
+    "open_maps": {
+      "standard": "गूगल मैप्स खोलें।",
+      "simplified": "गूगल मैप्स खोलिए।"
+    },
+    "search_destination": {
+      "standard": "जिस जगह जाना चाहते हैं, उसे खोजें।",
+      "simplified": "जहाँ जाना है, उस जगह को खोजिए।"
+    },
+    "select_destination": {
+      "standard": "खोज के नतीजों में से अपनी मंज़िल चुनें।",
+      "simplified": "जहाँ जाना है, उस जगह को चुनिए।"
+    },
+    "open_directions": {
+      "standard": "रास्ता देखने के लिए ‘Directions’ बटन दबाएँ।",
+      "simplified": "‘Directions’ बटन दबाइए।"
+    },
+    "enter_origin": {
+      "standard": "जिस जगह से यात्रा शुरू करनी है, उसका नाम लिखें।",
+      "simplified": "जहाँ से निकलना है, उस जगह का नाम लिखिए।"
+    },
+    "choose_public_transport": {
+      "standard": "बस और ट्रेन के रास्ते देखने के लिए सार्वजनिक परिवहन का विकल्प चुनें।",
+      "simplified": "बस या ट्रेन से जाने वाला विकल्प चुनिए।"
+    }
+  },
+  "recovery": {
+    "standard": "कोई बात नहीं, फिर से कोशिश करते हैं। {action}",
+    "simplified": "कोई बात नहीं, एक बार फिर कोशिश कीजिए। {action}"
+  },
+  "clarification": {
+    "standard": "आपको किस काम में मदद चाहिए?",
+    "simplified": "बताइए, आपको क्या मदद चाहिए?"
+  },
+  "completion": {
+    "standard": "बहुत अच्छा! आपने बताया कि यह चरण पूरा हो गया है।",
+    "simplified": "बहुत अच्छा! आपने बताया कि यह काम हो गया है।"
+  },
+  "field_labels": {
+    "recipient": "ईमेल पता",
+    "subject": "विषय",
+    "message": "संदेश",
+    "destination": "जाने की जगह",
+    "origin": "निकलने की जगह"
+  },
+  "dictation": {
+    "focus_field": {
+      "standard": "‘{field}’ लिखने वाली जगह पर दबाएँ।",
+      "simplified": "‘{field}’ वाले खाने पर दबाइए।"
+    },
+    "activate_host_wispr": {
+      "standard": "‘{field}’ बोलकर लिखने के लिए Wispr चालू करें।",
+      "simplified": "Wispr चालू कीजिए।"
+    },
+    "dictate": {
+      "standard": "‘{field}’ में जो लिखना चाहते हैं, उसे Wispr की मदद से बोलें।",
+      "simplified": "‘{field}’ में जो लिखना है, वह बोलिए।"
+    },
+    "review_inserted_text": {
+      "standard": "‘{field}’ में लिखा हुआ टेक्स्ट सही है या नहीं, जाँच लें।",
+      "simplified": "देखिए कि ‘{field}’ में आपने जो बोला, वह सही लिखा गया है या नहीं।"
+    },
+    "correct_if_needed": {
+      "standard": "‘{field}’ में कोई गलती हो तो उसे सुधारें।",
+      "simplified": "‘{field}’ में कोई गलती है तो उसे ठीक कीजिए।"
+    }
+  }
+}

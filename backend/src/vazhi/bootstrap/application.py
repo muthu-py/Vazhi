@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from vazhi.api.v1.technical import router
 from vazhi.core.config.settings import Settings
 from vazhi.core.logging.configuration import configure_logging
+from vazhi.modules.workflow_definition.public import load_workflow_catalogue
 
 logger = structlog.get_logger("vazhi.bootstrap")
 
@@ -19,6 +20,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        app.state.workflow_catalogue = load_workflow_catalogue()
         configure_logging(config.log_level)
         logger.info("application_started", environment=config.environment, version=config.version)
         app.state.ready = True

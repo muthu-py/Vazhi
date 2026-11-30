@@ -1,0 +1,162 @@
+{
+  "workflows": [
+    {
+      "id": "gmail.send_email",
+      "workflow_version": 1,
+      "supported_parameters": [],
+      "steps": [
+        {
+          "id": "open_gmail",
+          "action_id": "open_gmail",
+          "expected_outcome_id": "gmail_open_reported",
+          "milestones": []
+        },
+        {
+          "id": "compose_email",
+          "action_id": "compose_email",
+          "expected_outcome_id": "compose_open_reported",
+          "milestones": ["compose_opened"]
+        },
+        {
+          "id": "enter_recipient",
+          "action_id": "enter_recipient",
+          "expected_outcome_id": "recipient_entered_reported",
+          "milestones": []
+        },
+        {
+          "id": "enter_subject",
+          "action_id": "enter_subject",
+          "expected_outcome_id": "subject_entered_reported",
+          "milestones": []
+        },
+        {
+          "id": "enter_message",
+          "action_id": "enter_message",
+          "expected_outcome_id": "message_entered_reported",
+          "milestones": []
+        },
+        {
+          "id": "review_details",
+          "action_id": "review_email_details",
+          "expected_outcome_id": "details_reviewed_and_confirmed_reported",
+          "milestones": ["details_reviewed"]
+        },
+        {
+          "id": "send_email",
+          "action_id": "send_email_manually",
+          "expected_outcome_id": "send_action_reported",
+          "milestones": []
+        },
+        {
+          "id": "confirm_sent_notification",
+          "action_id": "check_sent_notification",
+          "expected_outcome_id": "sent_confirmation_reported",
+          "milestones": ["email_sent_reported"],
+          "completes_workflow": true
+        }
+      ],
+      "recovery_paths": [
+        {
+          "id": "correct_recipient",
+          "from_step_id": "enter_recipient",
+          "trigger_id": "recipient_unclear_or_wrong_reported",
+          "target_step_id": "enter_recipient"
+        },
+        {
+          "id": "review_recipient",
+          "from_step_id": "review_details",
+          "trigger_id": "recipient_incorrect_reported",
+          "target_step_id": "enter_recipient"
+        },
+        {
+          "id": "review_subject",
+          "from_step_id": "review_details",
+          "trigger_id": "subject_incorrect_reported",
+          "target_step_id": "enter_subject"
+        },
+        {
+          "id": "review_message",
+          "from_step_id": "review_details",
+          "trigger_id": "message_incorrect_reported",
+          "target_step_id": "enter_message"
+        },
+        {
+          "id": "check_send_result_again",
+          "from_step_id": "confirm_sent_notification",
+          "trigger_id": "send_result_unclear_reported",
+          "target_step_id": "confirm_sent_notification"
+        }
+      ]
+    },
+    {
+      "id": "maps.public_transport",
+      "workflow_version": 1,
+      "supported_parameters": ["destination"],
+      "steps": [
+        {
+          "id": "open_maps",
+          "action_id": "open_maps",
+          "expected_outcome_id": "maps_open_reported",
+          "milestones": []
+        },
+        {
+          "id": "search_destination",
+          "action_id": "search_destination",
+          "expected_outcome_id": "destination_results_reported",
+          "milestones": []
+        },
+        {
+          "id": "select_destination",
+          "action_id": "select_destination",
+          "expected_outcome_id": "intended_destination_selected_reported",
+          "milestones": ["destination_selected"]
+        },
+        {
+          "id": "open_directions",
+          "action_id": "open_directions",
+          "expected_outcome_id": "directions_opened_reported",
+          "milestones": []
+        },
+        {
+          "id": "enter_origin",
+          "action_id": "enter_origin",
+          "expected_outcome_id": "origin_set_reported",
+          "milestones": ["directions_configured"]
+        },
+        {
+          "id": "choose_public_transport",
+          "action_id": "choose_public_transport",
+          "expected_outcome_id": "route_options_visible_reported",
+          "milestones": ["routes_displayed"],
+          "completes_workflow": true
+        }
+      ],
+      "recovery_paths": [
+        {
+          "id": "search_again",
+          "from_step_id": "search_destination",
+          "trigger_id": "destination_not_found_reported",
+          "target_step_id": "search_destination"
+        },
+        {
+          "id": "wrong_destination",
+          "from_step_id": "select_destination",
+          "trigger_id": "wrong_destination_reported",
+          "target_step_id": "search_destination"
+        },
+        {
+          "id": "correct_origin",
+          "from_step_id": "enter_origin",
+          "trigger_id": "origin_incorrect_reported",
+          "target_step_id": "enter_origin"
+        },
+        {
+          "id": "no_routes_retry",
+          "from_step_id": "choose_public_transport",
+          "trigger_id": "no_routes_reported",
+          "target_step_id": "enter_origin"
+        }
+      ]
+    }
+  ]
+}

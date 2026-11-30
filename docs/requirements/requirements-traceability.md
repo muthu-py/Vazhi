@@ -48,13 +48,13 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-04.01 | Maintain context across conversational turns. | M04 | P0 | HLD-06 | Turn context and routing tests | Planned for functional MVP |
-| FR-04.02 | Distinguish goals, confirmations, questions and control commands. | M04 | P0 | HLD-06 | Turn context and routing tests | Planned for functional MVP |
-| FR-04.03 | Route inputs to the appropriate application capability. | M04 | P0 | HLD-06 | Turn context and routing tests | Planned for functional MVP |
-| FR-04.04 | Maintain pending clarification questions. | M04 | P0 | HLD-06 | Turn context and routing tests | Planned for functional MVP |
-| FR-04.05 | Interpret confirmation according to the current conversational context. | M04 | P0 | HLD-06 | Turn context and routing tests | Planned for functional MVP |
-| FR-04.06 | Support multilingual aliases for conversational commands. | M04 | P0 | HLD-06 | Turn context and routing tests | Planned for functional MVP |
-| FR-04.07 | Handle unsupported or ambiguous responses without advancing incorrectly. | M04 | P0 | HLD-06 | Turn context and routing tests | Planned for functional MVP |
+| FR-04.01 | Maintain context across conversational turns. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
+| FR-04.02 | Distinguish goals, confirmations, questions and control commands. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
+| FR-04.03 | Route inputs to the appropriate application capability. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
+| FR-04.04 | Maintain pending clarification questions. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; parameter completion awaits Session/M05 contract integration |
+| FR-04.05 | Interpret confirmation according to the current conversational context. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
+| FR-04.06 | Support multilingual aliases for conversational commands. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04 for curated English, Tamil, Hindi and transliterated aliases |
+| FR-04.07 | Handle unsupported or ambiguous responses without advancing incorrectly. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
 | FR-04.08 | Support open-ended, context-aware conversations. | M04 | P2 | HLD-06 | Turn context and routing tests | Deferred |
 
 ## FR-05 · Goal understanding
@@ -74,26 +74,26 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-06.01 | Maintain predefined Gmail and Google Maps workflows. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Planned for functional MVP |
-| FR-06.02 | Represent workflows using declarative JSON definitions. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Planned for functional MVP |
-| FR-06.03 | Define workflow steps, milestones and expected outcomes. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Planned for functional MVP |
-| FR-06.04 | Define permitted transitions and completion conditions. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Planned for functional MVP |
-| FR-06.05 | Support predefined recovery paths. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Planned for functional MVP |
-| FR-06.06 | Validate workflow definitions during initialization. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Planned for functional MVP |
-| FR-06.07 | Allow new workflows to be introduced without rewriting the core engine. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Planned for functional MVP |
-| FR-06.08 | Support workflow versioning and compatibility. | M06 | P1 | ADR-0006 | Catalogue/schema and real app tests | Optional enhancement |
+| FR-06.01 | Maintain predefined Gmail and Google Maps workflows. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Accepted in M06 |
+| FR-06.02 | Represent workflows using declarative JSON definitions. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Accepted in M06 |
+| FR-06.03 | Define workflow steps, milestones and expected outcomes. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Accepted in M06 |
+| FR-06.04 | Define permitted transitions and completion conditions. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Accepted in M06 |
+| FR-06.05 | Support predefined recovery paths. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Accepted in M06 |
+| FR-06.06 | Validate workflow definitions during initialization. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Accepted in M06 |
+| FR-06.07 | Allow new workflows to be introduced without rewriting the core engine. | M06 | P0 | ADR-0006 | Catalogue/schema and real app tests | Accepted in M06 |
+| FR-06.08 | Support workflow versioning and compatibility. | M06 | P1 | ADR-0006 | Catalogue/schema and real app tests | Accepted in M06 |
 | FR-06.09 | Support a dynamically managed workflow catalogue. | M06 | P2 | ADR-0006 | Catalogue/schema and real app tests | Deferred |
 
 ## FR-07 · Navigation intelligence
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-07.01 | Determine the next valid action using the current workflow and task state. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Planned for functional MVP |
-| FR-07.02 | Select actions using deterministic navigation policies. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Planned for functional MVP |
-| FR-07.03 | Identify whether clarification or recovery is necessary. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Planned for functional MVP |
-| FR-07.04 | Support known recovery paths when users report mistakes. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Planned for functional MVP |
+| FR-07.01 | Determine the next valid action using the current workflow and task state. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Implemented and accepted after independent validation |
+| FR-07.02 | Select actions using deterministic navigation policies. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Implemented and accepted after independent validation |
+| FR-07.03 | Identify whether clarification or recovery is necessary. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Implemented and accepted after independent validation |
+| FR-07.04 | Support known recovery paths when users report mistakes. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Implemented and accepted after independent validation |
 | FR-07.05 | Allow permitted steps to be skipped based on sufficient user confirmation. | M07 | P1 | ADR-0006 | Deterministic decision and recovery policy tests | Optional enhancement |
-| FR-07.06 | Avoid generating unsupported or invalid navigation actions. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Planned for functional MVP |
+| FR-07.06 | Avoid generating unsupported or invalid navigation actions. | M07 | P0 | ADR-0006 | Deterministic decision and recovery policy tests | Implemented and accepted after independent validation |
 | FR-07.07 | Support screen-aware navigation decisions. | M07 | P2 | ADR-0006 | Deterministic decision and recovery policy tests | Deferred |
 | FR-07.08 | Support hybrid deterministic and AI reasoning. | M07 | P2 | ADR-0006 | Deterministic decision and recovery policy tests | Deferred |
 
@@ -101,27 +101,27 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-08.01 | Initialize tasks from supported user goals. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.02 | Maintain one active task per session. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.03 | Maintain authoritative task progress on the backend. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.04 | Enforce valid task lifecycle transitions through a state machine. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.05 | Coordinate navigation, verification and guidance modules. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.06 | Advance tasks only when progression requirements are satisfied. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.07 | Support task pause, resume and cancellation. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.08 | Prevent duplicate or stale interactions from advancing tasks incorrectly. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.09 | Determine when a task is complete. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
-| FR-08.10 | Allow users to initiate another task after completing or cancelling the current task. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Planned for functional MVP |
+| FR-08.01 | Initialize tasks from supported user goals. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · verified by M08 unit and backend regression tests |
+| FR-08.02 | Maintain one active task per session. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 guard accepted; session snapshot integration remains work item 10 |
+| FR-08.03 | Maintain authoritative task progress on the backend. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 transition authority accepted; session commit integration remains work item 10 |
+| FR-08.04 | Enforce valid task lifecycle transitions through a state machine. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · lifecycle tests and independent review passed |
+| FR-08.05 | Coordinate navigation, verification and guidance modules. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · current public-contract coordination tested; session integration remains work item 10 |
+| FR-08.06 | Advance tasks only when progression requirements are satisfied. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · evidence and route guards verified |
+| FR-08.07 | Support task pause, resume and cancellation. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · lifecycle controls verified |
+| FR-08.08 | Prevent duplicate or stale interactions from advancing tasks incorrectly. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 task revision guard accepted; interaction replay/concurrency belong to Session work item 10 |
+| FR-08.09 | Determine when a task is complete. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · final evidence and navigation guards verified |
+| FR-08.10 | Allow users to initiate another task after completing or cancelling the current task. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · terminal-task start guard verified |
 | FR-08.11 | Restore permitted task progress across application restarts. | M08 | P2 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Deferred |
 
 ## FR-09 · Step verification
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-09.01 | Accept user-reported step completion. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Planned for functional MVP |
-| FR-09.02 | Evaluate confirmation against the current expected response. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Planned for functional MVP |
-| FR-09.03 | Reject invalid or insufficient confirmation. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Planned for functional MVP |
-| FR-09.04 | Distinguish user-reported evidence from independently observed evidence. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Planned for functional MVP |
-| FR-09.05 | Evaluate the final reported task outcome. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Planned for functional MVP |
+| FR-09.01 | Accept user-reported step completion. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Implemented and accepted after independent validation |
+| FR-09.02 | Evaluate confirmation against the current expected response. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Implemented and accepted after independent validation |
+| FR-09.03 | Reject invalid or insufficient confirmation. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Implemented and accepted after independent validation |
+| FR-09.04 | Distinguish user-reported evidence from independently observed evidence. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | User-reported provenance only; implemented and accepted after independent validation |
+| FR-09.05 | Evaluate the final reported task outcome. | M09 | P0 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Implemented and accepted after independent validation |
 | FR-09.06 | Support automatic screen-based verification. | M09 | P2 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Deferred |
 | FR-09.07 | Support hybrid verification with manual fallback. | M09 | P2 | HLD-06/ADR-0006 | Evidence cases, including weak or invalid confirmation | Deferred |
 
@@ -129,26 +129,26 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-10.01 | Convert navigation decisions into understandable user instructions. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Planned for functional MVP |
-| FR-10.02 | Generate instructions using multilingual templates. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Planned for functional MVP |
-| FR-10.03 | Provide one actionable instruction at a time. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Planned for functional MVP |
-| FR-10.04 | Generate appropriate clarification and recovery instructions. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Planned for functional MVP |
-| FR-10.05 | Simplify instructions when users report difficulty. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Planned for functional MVP |
-| FR-10.06 | Generate encouraging task-completion messages. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Planned for functional MVP |
-| FR-10.07 | Adapt instruction detail based on user preferences. | M10 | P1 | HLD-06/TS-04 | Template, language and instruction checks | Optional enhancement |
+| FR-10.01 | Convert navigation decisions into understandable user instructions. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Implemented and accepted |
+| FR-10.02 | Generate instructions using multilingual templates. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Implemented and accepted; owner supplied revised Tamil/Hindi copy after offering native-speaker review |
+| FR-10.03 | Provide one actionable instruction at a time. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Implemented and accepted |
+| FR-10.04 | Generate appropriate clarification and recovery instructions. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Implemented and accepted |
+| FR-10.05 | Simplify instructions when users report difficulty. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Implemented and accepted; some colloquial simplified strings are longer than standard variants |
+| FR-10.06 | Generate encouraging task-completion messages. | M10 | P0 | HLD-06/TS-04 | Template, language and instruction checks | Implemented and accepted as acknowledgement of user-reported completion |
+| FR-10.07 | Adapt instruction detail based on user preferences. | M10 | P1 | HLD-06/TS-04 | Template, language and instruction checks | Deferred pending approved verbosity preference contract |
 | FR-10.08 | Support dynamically generated, context-aware guidance. | M10 | P2 | HLD-06/TS-04 | Template, language and instruction checks | Deferred |
 
 ## FR-11 · Dictation assistance
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-11.01 | Identify workflow steps requiring external text entry. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Planned for functional MVP |
-| FR-11.02 | Guide users to activate Wispr Flow in the appropriate input field. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Planned for functional MVP |
-| FR-11.03 | Support recipient, subject and message entry in real Gmail. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Planned for functional MVP |
-| FR-11.04 | Support origin and destination entry in real Google Maps. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Planned for functional MVP |
-| FR-11.05 | Encourage users to review dictated content before consequential actions. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Planned for functional MVP |
-| FR-11.06 | Provide instructions for correcting incorrectly dictated content. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Planned for functional MVP |
-| FR-11.07 | Avoid collecting external application content unnecessarily. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Planned for functional MVP |
+| FR-11.01 | Identify workflow steps requiring external text entry. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Structured field detection implemented; awaiting independent validation and owner acceptance |
+| FR-11.02 | Guide users to activate Wispr Flow in the appropriate input field. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Structured focus/activation actions implemented; awaiting independent validation and owner acceptance |
+| FR-11.03 | Support recipient, subject and message entry in real Gmail. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Field action keys implemented; real-app validation pending |
+| FR-11.04 | Support origin and destination entry in real Google Maps. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Field action keys implemented; real-app validation pending |
+| FR-11.05 | Encourage users to review dictated content before consequential actions. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Review action key implemented; awaiting independent validation and owner acceptance |
+| FR-11.06 | Provide instructions for correcting incorrectly dictated content. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Correction action key implemented; awaiting independent validation and owner acceptance |
+| FR-11.07 | Avoid collecting external application content unnecessarily. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | No external content in the M11 contract; awaiting independent validation and owner acceptance |
 | FR-11.08 | Support screen-aware dictation verification. | M11 | P2 | ADR-0003 | Real-app dictation and privacy review | Deferred |
 
 ## FR-12 · Screen observation
@@ -177,10 +177,10 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-14.01 | Allow users to select their preferred language. | M14 | P0 | HLD-05 | Preference changes and projection tests | Planned for functional MVP |
-| FR-14.02 | Allow users to configure speech playback speed. | M14 | P0 | HLD-05 | Preference changes and projection tests | Planned for functional MVP |
-| FR-14.03 | Support readable text sizes and high-contrast presentation. | M14 | P0 | HLD-05 | Preference changes and projection tests | Planned for functional MVP |
-| FR-14.04 | Maintain preferences throughout the active session. | M14 | P0 | HLD-05 | Preference changes and projection tests | Planned for functional MVP |
+| FR-14.01 | Allow users to select their preferred language. | M14 | P0 | HLD-05 | Preference changes and projection tests | Backend values implemented; M14 acceptance pending |
+| FR-14.02 | Allow users to configure speech playback speed. | M14 | P0 | HLD-05 | Preference changes and projection tests | Backend values implemented; M14 acceptance pending |
+| FR-14.03 | Support readable text sizes and high-contrast presentation. | M14 | P0 | HLD-05 | Preference changes and projection tests | Backend values implemented; frontend rendering pending |
+| FR-14.04 | Maintain preferences throughout the active session. | M14 | P0 | HLD-05 | Preference changes and projection tests | Session integration pending |
 | FR-14.05 | Support temporary changes to instruction verbosity. | M14 | P1 | HLD-05 | Preference changes and projection tests | Optional enhancement |
 | FR-14.06 | Persist user preferences across sessions. | M14 | P2 | HLD-05 | Preference changes and projection tests | Deferred |
 | FR-14.07 | Support individualized accessibility profiles. | M14 | P2 | HLD-05 | Preference changes and projection tests | Deferred |
@@ -357,12 +357,12 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 | ID | Requirement | Owner | Scope | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | NFR-11.01 | Support UTF-8 text throughout the system. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Partially addressed by foundation |
-| NFR-11.02 | Maintain English, Tamil and Hindi localization resources. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Planned for functional MVP |
+| NFR-11.02 | Maintain English, Tamil and Hindi localization resources. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | M10 resources implemented; owner supplied revised Tamil/Hindi copy after offering review; remaining module coverage pending |
 | NFR-11.03 | Support configured Tanglish and Hinglish input aliases. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Planned for functional MVP |
-| NFR-11.04 | Separate language resources from business logic. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Planned for functional MVP |
+| NFR-11.04 | Separate language resources from business logic. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | M10 resources separated from renderer; full system validation pending |
 | NFR-11.05 | Maintain consistent internal language identifiers. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Planned for functional MVP |
-| NFR-11.06 | Handle unavailable translations gracefully. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Planned for functional MVP |
-| NFR-11.07 | Validate regional pronunciation and instruction clarity. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Planned for functional MVP |
+| NFR-11.06 | Handle unavailable translations gracefully. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | M10 falls back per key to English; full system validation pending |
+| NFR-11.07 | Validate regional pronunciation and instruction clarity. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Owner reviewed M10 Tamil/Hindi copy; spoken pronunciation and representative-user validation remain pending |
 | NFR-11.08 | Avoid claiming unrestricted multilingual comprehension in the deterministic MVP. | M01 / M02 / M10 / M14 | Baseline | CC04 | Unicode, resources and native-speaker review | Implemented in foundation |
 
 ## NFR-12 · Testability and code quality
