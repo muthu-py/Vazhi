@@ -74,6 +74,8 @@ Work is sequential by default across six phases, 12 functional modules and seven
 
 Work item 10 integrates new session behavior with the existing foundation configuration, logs and probes. Verify the existing FR-16.05–FR-16.07 behavior without creating duplicate infrastructure.
 
+The owner-approved sequence deviation I1-DEV-04 allows Item 10 planning and separately approved implementation while M14 is in validation. Item 10 supplies evidence for FR-14.04. M14 requires independent retention verification and owner acceptance before Item 10 acceptance. See the [decision register](../../decisions/decision-register.md) and [Item 10 plan](work-item-plans/10-session-and-rest-api-integration.md).
+
 ### I1-D · Frontend Interaction Capabilities
 
 | Item | Work item | Requirements | Required inputs and collaborators | Approved scope |

@@ -1,0 +1,1 @@
+"""Localized, deterministic guidance rendering."""

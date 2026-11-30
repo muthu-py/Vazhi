@@ -35,7 +35,9 @@ npx playwright install chromium
 npm test
 ```
 
-On Linux CI use `npx playwright install --with-deps chromium` when system browser libraries are needed. Automated accessibility checks cover the foundation screen only.
+On Linux CI use `npx playwright install --with-deps chromium` when system browser libraries are needed. Automated accessibility checks cover the foundation, product guidance and settings at narrow width, and the guarded success state. Manual Windows assistive technology and voice evidence is tracked in WI16.
+
+To run the live Session API frontend test, frontend coverage, and browser suite in one isolated run after installing frontend and E2E dependencies, run `uv run --locked python scripts/verify_live_frontend.py` from `backend/`. This binds temporary loopback services, waits for readiness and sets both frontend test origins. Set `PLAYWRIGHT_BROWSERS_PATH` if Chromium is installed outside the default cache. Set `VAZHI_PRODUCT_SCREENSHOTS` to save test-only desktop and mobile product captures.
 
 ## Local repository checks
 

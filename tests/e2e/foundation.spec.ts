@@ -17,7 +17,7 @@ test("serves the foundation and the real technical API from one origin", async (
   expect(missingApiRoute.status()).toBe(404);
   expect(missingApiRoute.headers()["content-type"]).toContain("application/json");
 
-  await page.goto("/");
+  await page.goto("/technical");
   await expect(page.getByRole("heading", { name: "Vazhi", level: 1 })).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Connected");
   const results = await new AxeBuilder({ page })

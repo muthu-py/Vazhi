@@ -1,0 +1,5 @@
+# Work Item 13 · Frontend Interaction Coordination
+
+The Fetch client and coordinator implement session creation, retrieval, deletion, preference replacement, contextual turns, report evidence and speech coordination. The bearer, pending mutation and request generation stay in memory. TanStack Query holds validated projections without credentials. Retries preserve the original ID and body, version checks prevent rollback, and stale context triggers a refresh. [Approved plan](../work-item-plans/13-frontend-interaction-coordination.md)
+
+The initial `npm test -- tests/unit/interaction.test.ts` failed on the missing modules. Five tests subsequently passed. A loopback Uvicorn server and `VAZHI_SESSION_TEST_URL` enabled `node node_modules/vitest/vitest.mjs run --coverage` to exercise the real Session API from the frontend. All 19 tests passed with 89.93% frontend line coverage and 88.28% coordinator line coverage. ESLint, Prettier, strict TypeScript and the Vite build passed. Applied Vazhi Architecture, Development Workflow, Voice Interaction, Safety and Privacy, API Design, React Best Practices, TDD Workflow, Code Review and Verification Loop.

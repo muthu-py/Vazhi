@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,7 @@ from pytest import CaptureFixture, MonkeyPatch
 
 from vazhi.bootstrap.application import create_app
 from vazhi.core.config.settings import Settings
+from vazhi.modules.workflow_definition.public import WorkflowDefinitionError
 
 
 def test_default_settings(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
@@ -19,7 +21,23 @@ def test_default_settings(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
     assert settings.api_prefix == "/api/v1"
     assert settings.environment == "development"
     assert settings.debug is False
+    assert settings.session_idle_timeout_seconds == 1800
+    assert settings.session_sweep_interval_seconds == 30
+    assert settings.session_max_active == 128
+    assert settings.session_max_mutations == 256
     assert not (tmp_path / ".env").exists()
+
+
+def test_session_settings_accept_bounded_environment_overrides(monkeypatch: MonkeyPatch) -> None:
+    monkeypatch.setenv("VAZHI_SESSION_IDLE_TIMEOUT_SECONDS", "90")
+    monkeypatch.setenv("VAZHI_SESSION_SWEEP_INTERVAL_SECONDS", "5")
+    monkeypatch.setenv("VAZHI_SESSION_MAX_ACTIVE", "20")
+    monkeypatch.setenv("VAZHI_SESSION_MAX_MUTATIONS", "80")
+    settings = Settings()
+    assert settings.session_idle_timeout_seconds == 90
+    assert settings.session_sweep_interval_seconds == 5
+    assert settings.session_max_active == 20
+    assert settings.session_max_mutations == 80
 
 
 @pytest.mark.asyncio
@@ -35,10 +53,31 @@ async def test_health_and_readiness_during_lifespan(capsys: CaptureFixture[str])
         assert (readiness.status_code, readiness.json()) == (200, {"status": "ready"})
         assert health.headers["cache-control"] == "no-store"
         assert readiness.headers["cache-control"] == "no-store"
+        assert [
+            workflow.workflow_id
+            for workflow in app.state.workflow_catalogue.list_supported_workflows()
+        ] == ["gmail.send_email", "maps.public_transport"]
 
     events = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
     assert [event["event"] for event in events] == ["application_started", "application_stopped"]
     assert all(event["level"] == "info" for event in events)
+
+
+@pytest.mark.asyncio
+async def test_invalid_workflow_catalogue_prevents_startup(monkeypatch: MonkeyPatch) -> None:
+    def fail_to_load_catalogue() -> None:
+        raise WorkflowDefinitionError("invalid packaged workflow")
+
+    monkeypatch.setattr(
+        "vazhi.bootstrap.application.load_workflow_catalogue", fail_to_load_catalogue
+    )
+    app = create_app()
+
+    with pytest.raises(WorkflowDefinitionError, match="invalid packaged workflow"):
+        async with app.router.lifespan_context(app):
+            pytest.fail("Application should not start with invalid workflow definitions")
+
+    assert app.state.ready is False
 
 
 @pytest.mark.asyncio
@@ -54,12 +93,30 @@ async def test_readiness_tracks_lifespan() -> None:
 
 
 @pytest.mark.asyncio
-async def test_openapi_exposes_only_technical_routes() -> None:
+async def test_openapi_exposes_business_and_technical_routes() -> None:
     app = create_app()
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         assert (await client.get("/api/docs")).status_code == 200
         schema = (await client.get("/api/openapi.json")).json()
-        assert set(schema["paths"]) == {"/api/v1/health", "/api/v1/ready"}
+        assert set(schema["paths"]) == {
+            "/api/v1/health",
+            "/api/v1/ready",
+            "/api/v1/sessions",
+            "/api/v1/sessions/{session_id}",
+            "/api/v1/sessions/{session_id}/interactions",
+            "/api/v1/sessions/{session_id}/preferences",
+        }
+        interaction = schema["paths"]["/api/v1/sessions/{session_id}/interactions"]["post"]
+        assert interaction["security"] == [{"SessionBearer": []}]
+        assert {"200", "401", "404", "409", "413", "415", "422", "500", "503"} <= set(
+            interaction["responses"]
+        )
+        for name in ("InteractionBody", "TaskContextBody", "PendingQuestionView"):
+            properties = schema["components"]["schemas"][name]["properties"]
+            for prop in properties.values():
+                if "pattern" in prop:
+                    pattern = re.compile(prop["pattern"])
+                    assert not pattern.match("open_gmail\n")
         health = schema["components"]["schemas"]["HealthResponse"]["properties"]
         assert health["status"]["const"] == "ok"
         ready = schema["paths"]["/api/v1/ready"]["get"]["responses"]

@@ -1,0 +1,33 @@
+{
+  "actions": {
+    "open_gmail": {"standard": "Open Gmail.", "simplified": "Open Gmail."},
+    "compose_email": {"standard": "Select Compose to start an email.", "simplified": "Select Compose."},
+    "enter_recipient": {"standard": "Enter the recipient in the To field.", "simplified": "Enter the recipient in To."},
+    "enter_subject": {"standard": "Enter a subject for your email.", "simplified": "Enter the subject."},
+    "enter_message": {"standard": "Enter your message in the message area.", "simplified": "Enter your message."},
+    "review_email_details": {"standard": "Review the recipient, subject, and message.", "simplified": "Review the email details."},
+    "send_email_manually": {"standard": "When ready, select Send in Gmail.", "simplified": "Select Send when ready."},
+    "check_sent_notification": {"standard": "Check Gmail for a sent confirmation.", "simplified": "Check for sent confirmation."},
+    "open_maps": {"standard": "Open Google Maps.", "simplified": "Open Google Maps."},
+    "search_destination": {"standard": "Search for the destination in Maps.", "simplified": "Search for the destination."},
+    "select_destination": {"standard": "Select the destination you want.", "simplified": "Select your destination."},
+    "open_directions": {"standard": "Select Directions.", "simplified": "Select Directions."},
+    "enter_origin": {"standard": "Enter your starting location.", "simplified": "Enter your starting point."},
+    "choose_public_transport": {"standard": "Choose public transport to view routes.", "simplified": "Choose public transport."}
+  },
+  "recovery": {"standard": "Let's try again. {action}", "simplified": "Try again. {action}"},
+  "clarification": {"standard": "What would you like help with?", "simplified": "What do you need help with?"},
+  "destination_question": {"standard": "Which place would you like to travel to?", "simplified": "Where do you want to go?"},
+  "goal_choice": {"standard": "Say ‘send email’ for Gmail or ‘public transport’ for Maps.", "simplified": "Say ‘send email’ or ‘public transport’."},
+  "step_confirmation": {"standard": "Have you completed the step shown above? Say yes only once you have checked.", "simplified": "Did you finish this step?"},
+  "unsupported_turn": {"standard": "I can guide you through sending an email in Gmail or finding public transport in Maps.", "simplified": "I can help with Gmail email or public transport in Maps."},
+  "completion": {"standard": "You reported that this step is complete. Well done.", "simplified": "You reported this is complete. Well done."},
+  "field_labels": {"recipient": "recipient", "subject": "subject", "message": "message", "destination": "destination", "origin": "starting location"},
+  "dictation": {
+    "focus_field": {"standard": "Select the {field} field.", "simplified": "Select the {field} field."},
+    "activate_host_wispr": {"standard": "Start Wispr using its controls for the {field}.", "simplified": "Start Wispr for the {field}."},
+    "dictate": {"standard": "Dictate your {field} with Wispr.", "simplified": "Say your {field} using Wispr."},
+    "review_inserted_text": {"standard": "Review the {field} text that appeared.", "simplified": "Review the {field} text."},
+    "correct_if_needed": {"standard": "Correct the {field} text if needed.", "simplified": "Correct the {field} if needed."}
+  }
+}

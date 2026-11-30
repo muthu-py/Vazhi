@@ -9,7 +9,7 @@ import { AppRoutes } from "@/app/router";
 function renderFoundation() {
   return render(
     <QueryClientProvider client={new QueryClient()}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={["/technical"]}>
         <AppRoutes />
       </MemoryRouter>
     </QueryClientProvider>,
