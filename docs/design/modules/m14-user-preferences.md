@@ -2,7 +2,7 @@
 
 ## Approved contract
 
-The approved plan is [M14 Draft 0.1](../../development/iteration-1/module-plans/03-m14-user-preferences.md). The backend module owns immutable preference values and validation; the consuming Session capability will retain the active session's validated value and return it as the authoritative projection.
+M14 owns immutable preference values and validation. Session retains the active session's validated value and returns the authoritative projection through REST. [M14 Draft 0.1](../../development/iteration-1/module-plans/03-m14-user-preferences.md) · [Session API](../../api/session-endpoints.md)
 
 | Field | Valid values | Default |
 |---|---|---|
@@ -19,8 +19,8 @@ The standard presentation must continue to meet the normal text contrast minimum
 
 ## Ownership and limits
 
-M14 contains defaults and validation only. It adds no API, persistence, frontend UI, or session store. Session/API integration will consume the validated backend value later; M14 does not claim active-session retention until that integration exists. P1 instruction verbosity and P2 cross-session persistence and individualized profiles remain out of scope.
+M14 supplies defaults and validation. The Session capability owns temporary storage, expiry, and its API projection. Instruction verbosity, cross-session persistence, and individualized profiles remain deferred.
 
 ## Verification
 
-Unit tests cover defaults, all supported language codes, both speech-speed boundaries, all text sizes, a valid high-contrast change, invalid inputs for every setting, and immutability. See the [M14 implementation report](../../development/iteration-1/reports/03-m14-implementation.md).
+Unit tests cover defaults, allowed settings, invalid inputs, and immutability. Item 10 verified retention across interactions and task replacement, isolated sessions, and reset for new sessions. Independent validation of FR-14.04 passed. The owner accepted M14 following the independent review. [M14 implementation report](../../development/iteration-1/reports/03-m14-implementation.md) · [Independent retention evidence](../../development/iteration-1/reports/10-session-and-rest-api-validation.md)

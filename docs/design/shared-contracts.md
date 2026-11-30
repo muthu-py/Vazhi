@@ -27,6 +27,6 @@ The frontend can hand-maintain small DTOs with compatibility checks. Consider co
 
 ## Interaction identity and versions
 
-A future state-changing request conveys session identity, a unique interaction ID, expected state version, input/control and relevant task or step context. The corresponding response projects the authoritative revision, instruction, expected response, available actions and applicable error information. Same ID and same request replay the recorded result without advancing again. Same ID with changed contents is rejected. A new interaction with a stale version cannot mutate current state. Ignore old client responses that would overwrite a newer revision.
+The Session API uses the coordinated CT-12 snapshot. Interaction and preference mutations convey session identity, a unique interaction ID, an expected session version and input. Task-directed interactions bind to the current task and step. The response projects the authoritative version, instructions, expected response, available actions and applicable errors. The same ID and request replay the original result. The same ID with different valid contents yields a conflict. A new interaction with a stale version cannot mutate the snapshot. Clients ignore old responses that would overwrite a newer version. [Session endpoints](../api/session-endpoints.md)
 
 Sources pp. 334–340 and 343–347. See [state ownership](../architecture/state-ownership.md), [technical endpoints](../api/technical-endpoints.md) and [integration boundaries](integration-boundaries.md).

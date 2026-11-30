@@ -1,0 +1,202 @@
+.vazhi-assistant {
+  --paper: #f0f7fa;
+  --panel: #fff;
+  --ink: #122d42;
+  --muted: #3d5667;
+  --stroke: #637985;
+  --accent: #17476c;
+  --on-accent: #fff;
+  --soft: #e4eff5;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, "Nirmala UI", sans-serif;
+}
+
+.vazhi-assistant[data-contrast="high"] {
+  --paper: #fff;
+  --ink: #000;
+  --muted: #000;
+  --stroke: #000;
+  --accent: #000;
+  --soft: #efefef;
+}
+
+.vazhi-page {
+  width: min(100%, 54rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.vazhi-header,
+.vazhi-actions,
+.vazhi-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.vazhi-header,
+.vazhi-task {
+  justify-content: space-between;
+}
+.vazhi-header h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 725;
+  letter-spacing: -0.035em;
+}
+.vazhi-page h2 {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 675;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.vazhi-status {
+  color: var(--muted);
+  margin-block: 0.4rem 1rem;
+}
+.vazhi-status:empty {
+  margin-block: 0 1rem;
+}
+.vazhi-welcome,
+.vazhi-guidance,
+.vazhi-composer,
+.vazhi-notice {
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-block-end: 1rem;
+}
+.vazhi-welcome p {
+  max-width: 42rem;
+  font-size: 22px;
+  margin-block: 1rem 1.5rem;
+}
+.vazhi-task {
+  color: var(--muted);
+  font-weight: 650;
+  margin-bottom: 0.65rem;
+}
+.vazhi-task span {
+  background: var(--soft);
+  color: var(--ink);
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.4rem;
+}
+.vazhi-instruction {
+  margin-block: 0.65rem 1rem;
+  line-height: 1.48;
+}
+.vazhi-instruction p + p {
+  margin-top: 0.75rem;
+}
+.vazhi-prompt {
+  font-size: 22px;
+  margin-block: 0 0.75rem;
+}
+.vazhi-assistant button,
+.vazhi-assistant select,
+.vazhi-assistant summary {
+  min-height: 56px;
+  min-width: 56px;
+  max-width: 100%;
+  border: 1px solid var(--stroke);
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: start;
+}
+.vazhi-assistant button:hover:not(:disabled),
+.vazhi-assistant summary:hover {
+  background: var(--soft);
+}
+.vazhi-assistant button:disabled {
+  cursor: default;
+  background: var(--soft);
+}
+.vazhi-assistant button.vazhi-primary:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.vazhi-assistant button.vazhi-primary:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.vazhi-assistant button.vazhi-focus {
+  min-width: 80px;
+  min-height: 80px;
+  margin-bottom: 1rem;
+  font-weight: 650;
+}
+.vazhi-assistant
+  :where(a, button, textarea, input, select, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.vazhi-skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: 1rem;
+  transform: translateY(-180%);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0.5rem;
+}
+.vazhi-skip:focus {
+  transform: none;
+  z-index: 2;
+}
+.vazhi-preferences {
+  width: min(100%, 22rem);
+}
+.vazhi-assistant summary {
+  width: fit-content;
+}
+.vazhi-options {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+.vazhi-options label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.vazhi-check {
+  min-height: 56px;
+  cursor: pointer;
+}
+.vazhi-check input {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--accent);
+}
+.vazhi-mistakes,
+.vazhi-mistakes .vazhi-actions,
+.vazhi-notice .vazhi-actions {
+  margin-top: 0.75rem;
+}
+.vazhi-last {
+  white-space: pre-wrap;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+.vazhi-end {
+  margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vazhi-assistant *,
+  .vazhi-assistant *::before,
+  .vazhi-assistant *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

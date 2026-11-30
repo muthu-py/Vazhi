@@ -52,7 +52,7 @@ flowchart LR
 
 ## M04 · Conversation Management
 
-**Allocation and domain.** Backend, Conversation and intent. **Location.** `modules/conversation/` under `backend/src/vazhi/`. **Requirement group.** FR-04. **Status.** P0 policy accepted after independent validation. Session/API wiring remains work item 10.
+**Allocation and domain.** Backend, Conversation and intent. **Location.** `modules/conversation/` under `backend/src/vazhi/`. **Requirement group.** FR-04. **Status.** P0 policy accepted. Item 10 verified Session/API wiring and Maps clarification.
 
 **Responsibility.** Route goals, confirmations and controls according to the active turn. **Boundary.** Excludes direct task progression, workflow definition and storage implementation.
 
@@ -92,7 +92,7 @@ flowchart LR
 
 ## M08 · Task Orchestration
 
-**Allocation and domain.** Backend, Task guidance. **Location.** `modules/task_orchestration/` under `backend/src/vazhi/`. **Requirement group.** FR-08. **Status.** P0 orchestration policy implemented and accepted after automated verification and independent validation; Session integration is work item 10.
+**Allocation and domain.** Backend, Task guidance. **Location.** `modules/task_orchestration/` under `backend/src/vazhi/`. **Requirement group.** FR-08. **Status.** P0 orchestration policy accepted. Item 10 verified coordination, task controls, and replay guards through REST.
 
 **Responsibility.** Enforce one active task and authorize transitions or completion. **Boundary.** Excludes transcription, choosing verification evidence policy or physical session storage.
 
@@ -122,7 +122,7 @@ flowchart LR
 
 ## M11 · Dictation Assistance
 
-**Allocation and domain.** Backend, Task guidance. **Location.** `modules/dictation_assistance/` under `backend/src/vazhi/`. **Requirement group.** FR-11. **Status.** P0 structured field/action guidance implemented; independent validation and owner acceptance pending.
+**Allocation and domain.** Backend, Task guidance. **Location.** `modules/dictation_assistance/` under `backend/src/vazhi/`. **Requirement group.** FR-11. **Status.** The owner accepted the standalone P0 structured field and action guidance after [independent validation](../development/iteration-1/reports/06-m11-validation.md). Application delivery and real Windows Wispr validation remain pending.
 
 **Responsibility.** Guide focus, dictation, review and corrections in Gmail or Maps. **Boundary.** Excludes wispr API calls, host control or collecting dictated content.
 
@@ -152,7 +152,7 @@ flowchart LR
 
 ## M14 · User Preferences
 
-**Allocation and domain.** Shared (backend authority), User adaptation. **Location.** `modules/user_preferences/` under `frontend/src/` and `backend/src/vazhi/`. **Requirement group.** FR-14. **Status.** Backend preference defaults and validation implemented; session/API integration and frontend projection remain pending.
+**Allocation and domain.** Shared (backend authority), User adaptation. **Location.** `modules/user_preferences/` under `frontend/src/` and `backend/src/vazhi/`. **Requirement group.** FR-14. **Status.** Defaults, validation and active-session retention are implemented and independently verified. Owner acceptance and frontend consumption remain pending.
 
 **Responsibility.** Validate changes and synchronize client presentation and playback. **Boundary.** Excludes task rules, user authentication and client-owned business state.
 

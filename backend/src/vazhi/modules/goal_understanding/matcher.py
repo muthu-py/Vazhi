@@ -69,7 +69,7 @@ def understand_goal(text: str, catalogue: WorkflowCatalogue) -> GoalUnderstandin
     for name in summary.supported_parameters:
         values = _extract_destination(remainder) if name == "destination" else ()
         if len(values) > 1:
-            return GoalUnderstanding(GoalStatus.AMBIGUOUS, workflow_id)
+            return GoalUnderstanding(GoalStatus.AMBIGUOUS, workflow_id, missing_parameters=(name,))
         if values:
             parameters.append((name, values[0]))
         else:
@@ -80,6 +80,44 @@ def understand_goal(text: str, catalogue: WorkflowCatalogue) -> GoalUnderstandin
         workflow_id,
         tuple(parameters),
         tuple(missing),
+    )
+
+
+def resolve_goal_parameter(
+    workflow_id: str, parameter: str, reply: str, catalogue: WorkflowCatalogue
+) -> GoalUnderstanding:
+    """Resolve a single declared destination from a transient reply."""
+    if parameter != "destination" or not any(
+        summary.workflow_id == workflow_id and summary.supported_parameters == (parameter,)
+        for summary in catalogue.list_supported_workflows()
+    ):
+        return GoalUnderstanding(GoalStatus.UNSUPPORTED)
+
+    value = " ".join(unicodedata.normalize("NFKC", reply).split())
+    missing = GoalUnderstanding(
+        GoalStatus.CLARIFICATION_REQUIRED, workflow_id, missing_parameters=(parameter,)
+    )
+    if not _is_place_reply(value):
+        return missing
+    if _ALTERNATE_DESTINATIONS.search(value):
+        return GoalUnderstanding(GoalStatus.AMBIGUOUS, workflow_id, missing_parameters=(parameter,))
+    candidates = _extract_destination(value)
+    if len(candidates) > 1:
+        return GoalUnderstanding(GoalStatus.AMBIGUOUS, workflow_id, missing_parameters=(parameter,))
+    destination = candidates[0] if candidates else value
+    if not _is_place_reply(destination):
+        return missing
+    return GoalUnderstanding(GoalStatus.MATCHED, workflow_id, ((parameter, destination),))
+
+
+def _is_place_reply(value: str) -> bool:
+    return (
+        1 <= len(value) <= 100
+        and any(character.isalpha() for character in value)
+        and all(
+            unicodedata.category(character)[0] in {"L", "M", "N"} or character in " '-.’"
+            for character in value
+        )
     )
 
 

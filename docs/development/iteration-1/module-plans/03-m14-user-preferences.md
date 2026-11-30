@@ -37,4 +37,6 @@ Standard contrast must still meet the project minimum of 4.5:1. The preference s
 
 ## Approval record
 
-The owner approved this scope in chat: “yes do that” in response to the proposed defaults, valid values, backend authority, and no-UI/API/persistence boundary. No plan changes after approval.
+The owner approved this scope in chat: “yes do that” in response to the proposed defaults, valid values, backend authority, and no-UI/API/persistence boundary.
+
+The owner subsequently approved the sequence exception [I1-DEV-04](../../../decisions/decision-register.md). The [Item 10 plan](../work-item-plans/10-session-and-rest-api-integration.md) covers FR-14.04 integration evidence while M14 remains in validation. Independently verify retention and record separate M14 owner acceptance before Item 10 acceptance.

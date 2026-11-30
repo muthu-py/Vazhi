@@ -7,8 +7,8 @@
 | Browser TTS | Tamil/Hindi voice availability and clarity vary by machine | Device/browser voice inventories and speaker review |
 | Real external layouts | Gmail and Maps can change labels, routing and controls | Real-app tests with representative locales, zoom and window sizes |
 | Workflow evidence | User confirmation can be mistaken; ambiguity can affect the wrong step | Evidence provenance, contextual validation and negative scenarios |
-| Business API and module fields | Exact schemas, signatures, request error semantics and DTO ownership remain open | Module-specific and API LLD with acyclic imports and traceability |
-| Session/retention design | Expiry, deduplication bounds and failure transaction semantics affect privacy and consistency | Approved session LLD and concurrency/restart tests |
+| Business API and module fields | Item 10 verified the backend schema and error contract. Frontend consumption is downstream. | Integrate the frontend with the published OpenAPI and verify reconnect and stale-request handling. |
+| Session and retention | Item 10 verified expiry, bounded replay, consistent commits and process-local restart behavior. M14 and Item 10 await owner acceptance. | [Independent validation](../development/iteration-1/reports/10-session-and-rest-api-validation.md) |
 | Durable storage | PostgreSQL is required eventually, with data model, migration/backup and deletion policy to design | Explicit retention decisions, schema review and recovery verification |
 | Provider selection | Optional speech/AI/OCR providers have privacy, cost and accuracy trade-offs | Evidence-based benchmarks and information-flow review |
 | Public hosting | Hosting, TLS, session protection, rate limits, abuse controls and scanning need a separate release decision | Production security design and hosting evaluation |
@@ -16,7 +16,7 @@
 | Accessibility conformance | Smoke coverage does not establish product conformance | Manual keyboard/zoom, screen reader, device and representative-user testing |
 | Screen observation | Browser restrictions, window selection and private contents can limit reliable evidence | Consent and revocation design, supported device tests and uncertainty handling |
 | PDF widgets | Some interactive content is absent from the export | Original widget or a new export if an omitted item becomes material |
-| Container rebuild | Owner verified working Docker and prior independent results report Compose/Nginx passing. A fresh rebuild remains unverified. | Run a clean rebuild and runtime checks on a Docker-enabled environment or CI |
+| Container rebuild | Item 10 passed a clean local rebuild and a key-free Compose/Nginx smoke test. Remote CI remains open. | [Implementation report](../development/iteration-1/reports/10-session-and-rest-api-implementation.md#actual-verification) |
 
 ## Iteration 1 prerequisite findings
 

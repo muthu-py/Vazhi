@@ -1,6 +1,6 @@
 """Public M10 contract."""
 
-from vazhi.modules.guidance.guidance_renderer import render_guidance
+from vazhi.modules.guidance.guidance_renderer import render_guidance, render_step_dictation
 from vazhi.modules.guidance.models import (
     GuidanceAction,
     GuidanceInstruction,
@@ -22,4 +22,5 @@ __all__ = [
     "GuidanceVariant",
     "LanguageCode",
     "render_guidance",
+    "render_step_dictation",
 ]

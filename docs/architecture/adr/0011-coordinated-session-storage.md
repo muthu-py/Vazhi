@@ -40,7 +40,7 @@ Return recorded results for exact retries, reject conflicts and stale versions, 
 
 ## Current implementation status
 
-Design baseline only. Final field and repository contracts are pending.
+Work Item 10 implements the process-local snapshot, repository port and in-memory adapter. Expiry, session and replay capacity, and state-changing request semantics are described in the [approved Item 10 plan](../../development/iteration-1/work-item-plans/10-session-and-rest-api-integration.md) and [session API](../../api/session-endpoints.md).
 
 ## Future evolution
 

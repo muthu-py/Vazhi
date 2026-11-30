@@ -63,12 +63,19 @@ class PendingQuestionKind(StrEnum):
 class PendingQuestion:
     kind: PendingQuestionKind
     identifier: str
+    workflow_id: str | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.kind, PendingQuestionKind) or not isinstance(self.identifier, str):
             raise ConversationInputError("pending question is invalid")
         if re.fullmatch(r"[a-z][a-z0-9_.-]{0,99}", self.identifier) is None:
             raise ConversationInputError("pending question identifier is invalid")
+        if self.workflow_id is not None and (
+            self.kind is not PendingQuestionKind.GOAL_PARAMETER
+            or not isinstance(self.workflow_id, str)
+            or re.fullmatch(r"[a-z][a-z0-9_.-]{0,99}", self.workflow_id) is None
+        ):
+            raise ConversationInputError("pending question workflow is invalid")
 
 
 @dataclass(frozen=True, slots=True)

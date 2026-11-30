@@ -169,9 +169,11 @@ class ConversationService:
         self,
         understand_goal: Callable[[str], GoalUnderstanding],
         task_orchestrator: TaskOrchestrator,
+        resolve_parameter: Callable[[str, str, str], GoalUnderstanding] | None = None,
     ) -> None:
         self._understand_goal = understand_goal
         self._task_orchestrator = task_orchestrator
+        self._resolve_parameter = resolve_parameter
 
     def handle_turn(
         self,
@@ -216,11 +218,7 @@ class ConversationService:
                     InteractionType.AMBIGUOUS,
                     ConversationRoute.CLARIFICATION,
                 )
-            return ConversationResult(
-                state,
-                InteractionType.CLARIFICATION_RESPONSE,
-                ConversationRoute.CLARIFICATION_RESPONSE,
-            )
+            return self._handle_goal_reply(state, pending, submitted_text, normalized)
 
         if _has_active_task(context):
             return ConversationResult(
@@ -235,7 +233,9 @@ class ConversationService:
                 ConversationRoute.UNSUPPORTED,
             )
 
-        goal = self._understand_goal(submitted_text)
+        return self._route_goal(state, self._understand_goal(submitted_text))
+
+    def _route_goal(self, state: ConversationState, goal: GoalUnderstanding) -> ConversationResult:
         if goal.status is GoalStatus.MATCHED:
             return ConversationResult(
                 ConversationState(),
@@ -243,10 +243,17 @@ class ConversationService:
                 ConversationRoute.START_TASK,
                 goal=goal,
             )
-        if goal.status is GoalStatus.CLARIFICATION_REQUIRED:
+        if goal.status is GoalStatus.CLARIFICATION_REQUIRED or (
+            goal.status is GoalStatus.AMBIGUOUS
+            and self._resolve_parameter is not None
+            and goal.missing_parameters
+        ):
             identifier = goal.missing_parameters[0] if goal.missing_parameters else "goal"
+            workflow_id = goal.workflow_id if self._resolve_parameter is not None else None
             return ConversationResult(
-                ConversationState(PendingQuestion(PendingQuestionKind.GOAL_PARAMETER, identifier)),
+                ConversationState(
+                    PendingQuestion(PendingQuestionKind.GOAL_PARAMETER, identifier, workflow_id)
+                ),
                 InteractionType.CLARIFICATION_REQUIRED,
                 ConversationRoute.CLARIFICATION,
                 goal=goal,
@@ -264,6 +271,37 @@ class ConversationService:
             ConversationRoute.UNSUPPORTED,
             goal,
         )
+
+    def _handle_goal_reply(
+        self, state: ConversationState, pending: PendingQuestion, text: str, normalized: str
+    ) -> ConversationResult:
+        resolver = self._resolve_parameter
+        if resolver is None:
+            return ConversationResult(
+                state,
+                InteractionType.CLARIFICATION_RESPONSE,
+                ConversationRoute.CLARIFICATION_RESPONSE,
+            )
+        if normalized and normalized not in _AFFIRMATIONS and normalized not in _NEGATIONS:
+            goal = self._understand_goal(text)
+            if goal.status is not GoalStatus.UNSUPPORTED:
+                return self._route_goal(state, goal)
+            if pending.workflow_id is not None:
+                goal = resolver(pending.workflow_id, pending.identifier, text)
+                if goal.status is GoalStatus.MATCHED:
+                    return ConversationResult(
+                        self.resolve_pending_question(state, pending),
+                        InteractionType.CLARIFICATION_RESPONSE,
+                        ConversationRoute.START_TASK,
+                        goal=goal,
+                    )
+        return ConversationResult(
+            state, InteractionType.CLARIFICATION_RESPONSE, ConversationRoute.CLARIFICATION
+        )
+
+    @staticmethod
+    def expect_confirmation(identifier: str) -> ConversationState:
+        return ConversationState(PendingQuestion(PendingQuestionKind.CONFIRMATION, identifier))
 
     @staticmethod
     def resolve_pending_question(
@@ -287,6 +325,8 @@ class ConversationService:
     ) -> ConversationResult:
         task = context.task
         if task is None or task.state not in (TaskState.ACTIVE, TaskState.PAUSED):
+            if self._resolve_parameter is not None and control is TaskControl.CANCEL:
+                state = ConversationState()
             return ConversationResult(state, InteractionType.CONTROL, ConversationRoute.UNSUPPORTED)
         revision = context.expected_task_state_version
         if isinstance(revision, bool) or not isinstance(revision, int) or revision < 0:

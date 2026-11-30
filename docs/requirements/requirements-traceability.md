@@ -6,13 +6,13 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-01.01 | Provide an accessible assistant interface designed for elderly users. | M01 | P0 | HLD-02/03 | Playwright/axe foundation smoke and later representative-user testing | Partially addressed by foundation |
-| FR-01.02 | Allow users to select their preferred language. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Planned for functional MVP |
-| FR-01.03 | Provide a Wispr-compatible text input field. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Planned for functional MVP |
-| FR-01.04 | Display assistant instructions and user responses. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Planned for functional MVP |
-| FR-01.05 | Display current task status and progress. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Planned for functional MVP |
-| FR-01.06 | Provide repeat, pause, resume, help and cancel controls. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Planned for functional MVP |
-| FR-01.07 | Display processing, speaking and error states. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Planned for functional MVP |
+| FR-01.01 | Provide an accessible assistant interface designed for elderly users. | M01 | P0 | HLD-02/03 | Playwright/axe foundation smoke and later representative-user testing | Presentation implemented and technically accepted. Chromium/axe evidence recorded in WI14. |
+| FR-01.02 | Allow users to select their preferred language. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | UI locale selection and document language verified in Chromium. |
+| FR-01.03 | Provide a Wispr-compatible text input field. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Native input and user-activated focus verified in M01 and M02. Real Wispr remains WI16. |
+| FR-01.04 | Display assistant instructions and user responses. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Current guidance and ephemeral latest user response verified. |
+| FR-01.05 | Display current task status and progress. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Backend-authoritative task lifecycle and current step displayed in WI14/WI15. |
+| FR-01.06 | Provide repeat, pause, resume, help and cancel controls. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Task controls use current backend capabilities. Integration verified in WI15. |
+| FR-01.07 | Display processing, speaking and error states. | M01 | P0 | HLD-02/03 | Keyboard and screen reader checks on real UI | Status, errors, retry and focus recovery verified in WI14. |
 | FR-01.08 | Provide onboarding instructions for first-time users. | M01 | P1 | HLD-02/03 | Keyboard and screen reader checks on real UI | Optional enhancement |
 | FR-01.09 | Provide screen preview and visual guidance. | M01 | P2 | HLD-02/03 | Keyboard and screen reader checks on real UI | Deferred |
 
@@ -20,13 +20,13 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-02.01 | Support Wispr Flow as the primary speech-to-text mechanism. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Planned for functional MVP |
-| FR-02.02 | Receive text inserted through standard browser input behaviour. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Planned for functional MVP |
-| FR-02.03 | Allow users to review and correct dictated text before submission. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Planned for functional MVP |
-| FR-02.04 | Support explicit submission of completed input. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Planned for functional MVP |
-| FR-02.05 | Provide manual text input as a fallback. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Planned for functional MVP |
-| FR-02.06 | Recognize configured Tamil, Hindi, English, Tanglish and Hinglish inputs. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Planned for functional MVP |
-| FR-02.07 | Handle empty, invalid and unsupported input gracefully. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Planned for functional MVP |
+| FR-02.01 | Support Wispr Flow as the primary speech-to-text mechanism. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Native field implemented in WI11. Real Windows Wispr evidence is pending. |
+| FR-02.02 | Receive text inserted through standard browser input behaviour. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Native browser input events verified in WI11. |
+| FR-02.03 | Allow users to review and correct dictated text before submission. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Editing and review before submission verified in WI11. |
+| FR-02.04 | Support explicit submission of completed input. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Explicit submission and IME guard verified in WI11. |
+| FR-02.05 | Provide manual text input as a fallback. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Typed fallback verified in WI11. |
+| FR-02.06 | Recognize configured Tamil, Hindi, English, Tanglish and Hinglish inputs. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Unicode transport through M02 verified. Real host recognition remains pending. |
+| FR-02.07 | Handle empty, invalid and unsupported input gracefully. | M02 | P0 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Blank and length checks verified in WI11. Backend routes unsupported turns. |
 | FR-02.08 | Provide browser-based speech recognition as an alternative. | M02 | P1 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Optional enhancement |
 | FR-02.09 | Support additional speech providers through replaceable implementations. | M02 | P2 | HLD-03/TS-03 | Windows dictation, text correction and submission tests | Deferred |
 
@@ -34,13 +34,13 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-03.01 | Convert assistant instructions into spoken guidance. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Planned for functional MVP |
-| FR-03.02 | Select an appropriate available voice for the preferred language. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Planned for functional MVP |
-| FR-03.03 | Allow users to adjust speaking speed. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Planned for functional MVP |
-| FR-03.04 | Allow spoken instructions to be repeated. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Planned for functional MVP |
-| FR-03.05 | Support playback cancellation and interruption. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Planned for functional MVP |
-| FR-03.06 | Display text when speech synthesis fails or is unavailable. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Planned for functional MVP |
-| FR-03.07 | Prevent overlapping assistant speech playback. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Planned for functional MVP |
+| FR-03.01 | Convert assistant instructions into spoken guidance. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
+| FR-03.02 | Select an appropriate available voice for the preferred language. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
+| FR-03.03 | Allow users to adjust speaking speed. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
+| FR-03.04 | Allow spoken instructions to be repeated. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
+| FR-03.05 | Support playback cancellation and interruption. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
+| FR-03.06 | Display text when speech synthesis fails or is unavailable. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
+| FR-03.07 | Prevent overlapping assistant speech playback. | M03 | P0 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Browser provider and controller verified in WI12. Device voice and integrated experience are downstream. |
 | FR-03.08 | Provide bundled audio fallback where necessary. | M03 | P1 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Optional enhancement |
 | FR-03.09 | Support alternative TTS providers. | M03 | P2 | HLD-03/TS-03 | Browser voice selection, playback and fallback tests | Deferred |
 
@@ -48,13 +48,13 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-04.01 | Maintain context across conversational turns. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
-| FR-04.02 | Distinguish goals, confirmations, questions and control commands. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
-| FR-04.03 | Route inputs to the appropriate application capability. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
-| FR-04.04 | Maintain pending clarification questions. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; parameter completion awaits Session/M05 contract integration |
-| FR-04.05 | Interpret confirmation according to the current conversational context. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
+| FR-04.01 | Maintain context across conversational turns. | M04 | P0 | HLD-06 | Turn context and routing tests | M04 accepted. REST session context independently validated in Item 10. |
+| FR-04.02 | Distinguish goals, confirmations, questions and control commands. | M04 | P0 | HLD-06 | Turn context and routing tests | M04 accepted. Contextual REST turns verified in Item 10. |
+| FR-04.03 | Route inputs to the appropriate application capability. | M04 | P0 | HLD-06 | Turn context and routing tests | M04 accepted. Item 10 routes goal, control and report requests through the real policies. |
+| FR-04.04 | Maintain pending clarification questions. | M04 | P0 | HLD-06 | Turn context and routing tests | Maps parameter continuation and goal ambiguity verified in Item 10. |
+| FR-04.05 | Interpret confirmation according to the current conversational context. | M04 | P0 | HLD-06 | Turn context and routing tests | M04 accepted. Task and step binding and replay guards verified in Item 10. |
 | FR-04.06 | Support multilingual aliases for conversational commands. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04 for curated English, Tamil, Hindi and transliterated aliases |
-| FR-04.07 | Handle unsupported or ambiguous responses without advancing incorrectly. | M04 | P0 | HLD-06 | Turn context and routing tests | Accepted in M04; Session integration pending |
+| FR-04.07 | Handle unsupported or ambiguous responses without advancing incorrectly. | M04 | P0 | HLD-06 | Turn context and routing tests | M04 accepted. Non-progressing REST replies verified in Item 10. |
 | FR-04.08 | Support open-ended, context-aware conversations. | M04 | P2 | HLD-06 | Turn context and routing tests | Deferred |
 
 ## FR-05 · Goal understanding
@@ -102,13 +102,13 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | FR-08.01 | Initialize tasks from supported user goals. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · verified by M08 unit and backend regression tests |
-| FR-08.02 | Maintain one active task per session. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 guard accepted; session snapshot integration remains work item 10 |
-| FR-08.03 | Maintain authoritative task progress on the backend. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 transition authority accepted; session commit integration remains work item 10 |
+| FR-08.02 | Maintain one active task per session. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 guard accepted. Item 10 coordinates a single task snapshot. |
+| FR-08.03 | Maintain authoritative task progress on the backend. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 transition authority accepted and session commit integration verified in Item 10. |
 | FR-08.04 | Enforce valid task lifecycle transitions through a state machine. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · lifecycle tests and independent review passed |
-| FR-08.05 | Coordinate navigation, verification and guidance modules. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · current public-contract coordination tested; session integration remains work item 10 |
+| FR-08.05 | Coordinate navigation, verification and guidance modules. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 accepted. Item 10 verifies live backend policy collaboration through REST. |
 | FR-08.06 | Advance tasks only when progression requirements are satisfied. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · evidence and route guards verified |
 | FR-08.07 | Support task pause, resume and cancellation. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · lifecycle controls verified |
-| FR-08.08 | Prevent duplicate or stale interactions from advancing tasks incorrectly. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 task revision guard accepted; interaction replay/concurrency belong to Session work item 10 |
+| FR-08.08 | Prevent duplicate or stale interactions from advancing tasks incorrectly. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | M08 task revision guard accepted. Replay, stale requests and competing confirmations verified in Item 10. |
 | FR-08.09 | Determine when a task is complete. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · final evidence and navigation guards verified |
 | FR-08.10 | Allow users to initiate another task after completing or cancelling the current task. | M08 | P0 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Accepted · terminal-task start guard verified |
 | FR-08.11 | Restore permitted task progress across application restarts. | M08 | P2 | HLD-05/06 | Lifecycle, task guards and concurrency tests | Deferred |
@@ -142,13 +142,13 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-11.01 | Identify workflow steps requiring external text entry. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Structured field detection implemented; awaiting independent validation and owner acceptance |
-| FR-11.02 | Guide users to activate Wispr Flow in the appropriate input field. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Structured focus/activation actions implemented; awaiting independent validation and owner acceptance |
-| FR-11.03 | Support recipient, subject and message entry in real Gmail. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Field action keys implemented; real-app validation pending |
-| FR-11.04 | Support origin and destination entry in real Google Maps. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Field action keys implemented; real-app validation pending |
-| FR-11.05 | Encourage users to review dictated content before consequential actions. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Review action key implemented; awaiting independent validation and owner acceptance |
-| FR-11.06 | Provide instructions for correcting incorrectly dictated content. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Correction action key implemented; awaiting independent validation and owner acceptance |
-| FR-11.07 | Avoid collecting external application content unnecessarily. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | No external content in the M11 contract; awaiting independent validation and owner acceptance |
+| FR-11.01 | Identify workflow steps requiring external text entry. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Standalone field detection independently validated against the packaged workflows and owner-accepted. |
+| FR-11.02 | Guide users to activate Wispr Flow in the appropriate input field. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Field-specific host activation cues reach the active workflow UI in WI15. Real Wispr verification remains WI16. |
+| FR-11.03 | Support recipient, subject and message entry in real Gmail. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Gmail field mappings independently validated. Real-app validation pending. |
+| FR-11.04 | Support origin and destination entry in real Google Maps. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Maps field mappings independently validated. Real-app validation pending. |
+| FR-11.05 | Encourage users to review dictated content before consequential actions. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Review cues verified through the integrated API. Real-app validation remains WI16. |
+| FR-11.06 | Provide instructions for correcting incorrectly dictated content. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Recovery and correction cues verified in browser workflows. Real host checks remain WI16. |
+| FR-11.07 | Avoid collecting external application content unnecessarily. | M11 | P0 | ADR-0003 | Real-app dictation and privacy review | Independent review confirmed the M11 contract takes no external field content. System validation pending. |
 | FR-11.08 | Support screen-aware dictation verification. | M11 | P2 | ADR-0003 | Real-app dictation and privacy review | Deferred |
 
 ## FR-12 · Screen observation
@@ -180,7 +180,7 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 | FR-14.01 | Allow users to select their preferred language. | M14 | P0 | HLD-05 | Preference changes and projection tests | Backend values implemented; M14 acceptance pending |
 | FR-14.02 | Allow users to configure speech playback speed. | M14 | P0 | HLD-05 | Preference changes and projection tests | Backend values implemented; M14 acceptance pending |
 | FR-14.03 | Support readable text sizes and high-contrast presentation. | M14 | P0 | HLD-05 | Preference changes and projection tests | Backend values implemented; frontend rendering pending |
-| FR-14.04 | Maintain preferences throughout the active session. | M14 | P0 | HLD-05 | Preference changes and projection tests | Session integration pending |
+| FR-14.04 | Maintain preferences throughout the active session. | M14 | P0 | HLD-05 | Preference changes and projection tests | Implemented and independently verified through [Item 10](../development/iteration-1/reports/10-session-and-rest-api-validation.md). Owner accepted M14. |
 | FR-14.05 | Support temporary changes to instruction verbosity. | M14 | P1 | HLD-05 | Preference changes and projection tests | Optional enhancement |
 | FR-14.06 | Persist user preferences across sessions. | M14 | P2 | HLD-05 | Preference changes and projection tests | Deferred |
 | FR-14.07 | Support individualized accessibility profiles. | M14 | P2 | HLD-05 | Preference changes and projection tests | Deferred |
@@ -201,13 +201,13 @@ The matrix maps all 130 FR entries, 134 NFR entries and 13 constraints to owners
 
 | ID | Requirement | Owner | Priority | Design | Verification | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-16.01 | Create and maintain isolated user sessions. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Planned for functional MVP |
-| FR-16.02 | Expire inactive sessions and release associated resources. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Planned for functional MVP |
-| FR-16.03 | Maintain temporary state using in-memory repositories. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Planned for functional MVP |
-| FR-16.04 | Synchronize frontend state with authoritative backend responses. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Planned for functional MVP |
-| FR-16.05 | Provide centralized application configuration. | Core | P0 | HLD-05/07 | pytest defaults and environment override cases | Implemented in foundation |
-| FR-16.06 | Provide structured operational logging. | Core | P0 | HLD-05/07 | pytest JSON startup and shutdown events | Implemented in foundation |
-| FR-16.07 | Provide application health information. | API | P0 | HLD-05/07 | pytest technical response, readiness lifecycle and OpenAPI cases | Implemented in foundation |
+| FR-16.01 | Create and maintain isolated user sessions. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Implemented and independently validated in Item 10. |
+| FR-16.02 | Expire inactive sessions and release associated resources. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Implemented and independently validated in Item 10. |
+| FR-16.03 | Maintain temporary state using in-memory repositories. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Implemented and independently validated in Item 10. |
+| FR-16.04 | Synchronize frontend state with authoritative backend responses. | Session / API | P0 | HLD-05/07 | API, configuration, logging and session integration tests | Versioned backend projections verified in Item 10. Frontend consumption is downstream. |
+| FR-16.05 | Provide centralized application configuration. | Core | P0 | HLD-05/07 | pytest defaults and environment override cases | Foundation settings extended for session limits and expiry in Item 10. |
+| FR-16.06 | Provide structured operational logging. | Core | P0 | HLD-05/07 | pytest JSON startup and shutdown events | Structured lifecycle and safe session error logging verified in Item 10. |
+| FR-16.07 | Provide application health information. | API | P0 | HLD-05/07 | pytest technical response, readiness lifecycle and OpenAPI cases | Liveness and readiness regression and key-free startup verified in Item 10. |
 | FR-16.08 | Support persistent PostgreSQL storage in the evolved product. | Session / API | P2 — Mandatory | HLD-05/07 | API, configuration, logging and session integration tests | Deferred |
 | FR-16.09 | Support user accounts and durable user identification. | Session / API | P2 | HLD-05/07 | API, configuration, logging and session integration tests | Deferred |
 | FR-16.10 | Support shared runtime state across multiple backend instances. | Session / API | P2 | HLD-05/07 | API, configuration, logging and session integration tests | Deferred |

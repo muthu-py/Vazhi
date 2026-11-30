@@ -5,7 +5,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, cast
 
-from vazhi.modules.dictation_assistance.public import DictationAction, DictationField
+from vazhi.modules.dictation_assistance.public import (
+    DictationAction,
+    DictationField,
+    get_dictation_guidance,
+)
 from vazhi.modules.guidance.models import (
     GuidanceAction,
     GuidanceInstruction,
@@ -16,6 +20,7 @@ from vazhi.modules.guidance.models import (
     GuidanceVariant,
 )
 from vazhi.modules.user_preferences.public import LanguageCode
+from vazhi.modules.workflow_definition.public import WorkflowDefinition
 
 _TEMPLATE_DIR = Path(__file__).parent / "templates"
 
@@ -86,3 +91,23 @@ def render_guidance(request: GuidanceRequest) -> GuidanceInstruction:
     if not text:
         raise GuidanceTemplateError("Required guidance template is missing")
     return GuidanceInstruction(text, language, request.expected_response_id)
+
+
+def render_step_dictation(
+    workflow: WorkflowDefinition, step_id: str, language: LanguageCode
+) -> tuple[GuidanceInstruction, ...]:
+    """Render the established M11 cues for the supplied M06 step."""
+    guidance = get_dictation_guidance(workflow, step_id)
+    if guidance is None:
+        return ()
+    return tuple(
+        render_guidance(
+            GuidanceRequest(
+                GuidanceInstructionKind.DICTATION,
+                language,
+                dictation_field=guidance.field,
+                dictation_action=action,
+            )
+        )
+        for action in guidance.actions
+    )

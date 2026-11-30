@@ -28,11 +28,11 @@
 | Ruff format | `uv run --locked ruff format --check .` | Backend; 38 files already formatted. | PASS |
 | Mypy | `uv run --locked mypy` | Backend; no issues in 31 source files. | PASS |
 | Backend regression and coverage | `uv run --locked pytest --cov` | Backend; 99 passed; 96% total statement coverage; M11 mapping 100% statement and branch coverage. | PASS |
-| Independent validation | Separate reviewer/report not yet completed. | Required before acceptance. | NOT TESTED |
+| Independent validation | [Subsequent independent review](06-m11-validation.md) against the packaged workflows, M10 rendering contract, and fresh backend checks. | Standalone Draft 0.1 passed and the owner accepted it. | PASS |
 | Localized M10 rendering and real Windows Wispr workflow | M10 and real-host validation are later work items. | M11 currently exposes structured action keys only. | NOT TESTED |
 
 ## Findings and verdict
 
 - No implementation deviations from approved Draft 0.1 were required.
 - **Open integration dependency:** M10 must render each M11 action key as short localized guidance. Real Windows Wispr activation, dictation, review and correction remain to be validated in the integrated workflow.
-- **Independent validation remains outstanding.** Implementation and automated backend gates pass; this work item is ready for independent validation, not acceptance. Human acceptance has not been recorded.
+- **Standalone acceptance.** The owner accepted Draft 0.1 on 2026-11-30 following [independent validation](06-m11-validation.md). Runtime cue delivery and real Windows Wispr use need downstream verification.

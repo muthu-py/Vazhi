@@ -21,6 +21,10 @@ class GuidanceInstructionKind(StrEnum):
     CLARIFICATION = "clarification"
     COMPLETION = "completion"
     DICTATION = "dictation"
+    DESTINATION_QUESTION = "destination_question"
+    GOAL_CHOICE = "goal_choice"
+    STEP_CONFIRMATION = "step_confirmation"
+    UNSUPPORTED_TURN = "unsupported_turn"
 
 
 class GuidanceVariant(StrEnum):

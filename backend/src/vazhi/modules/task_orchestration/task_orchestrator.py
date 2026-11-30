@@ -14,6 +14,7 @@ from vazhi.modules.guidance.public import (
     GuidanceVariant,
     LanguageCode,
     render_guidance,
+    render_step_dictation,
 )
 from vazhi.modules.navigation.public import (
     NavigationAction,
@@ -186,7 +187,11 @@ class TaskOrchestrator:
             state=state,
             current_step_id=next_step_id,
             state_version=task.state_version + 1,
-            last_guidance_request=request,
+            last_guidance_request=(
+                task.last_guidance_request
+                if navigation.action is NavigationAction.CLARIFY
+                else request
+            ),
         )
         return TaskResult(
             task=updated,
@@ -207,7 +212,7 @@ class TaskOrchestrator:
         if control in (TaskControl.REPEAT, TaskControl.HELP):
             if task.state is not TaskState.ACTIVE:
                 raise TaskStateError("guidance controls require an active task")
-            request = task.last_guidance_request
+            request = replace(task.last_guidance_request, language=language)
             if control is TaskControl.HELP:
                 request = replace(request, variant=GuidanceVariant.SIMPLIFIED)
             return TaskResult(task=task, guidance=_render(request))
@@ -229,6 +234,25 @@ class TaskOrchestrator:
             updated = replace(task, state=TaskState.CANCELLED, state_version=task.state_version + 1)
             return TaskResult(task=updated)
         raise TaskStateError("control is invalid for the task's current state")
+
+    def recovery_trigger_ids(self, task: TaskSnapshot) -> tuple[str, ...]:
+        """Expose the declared mistake reports for an active step."""
+        if task.state is not TaskState.ACTIVE:
+            return ()
+        workflow = self._get_task_workflow(task)
+        return tuple(
+            recovery.trigger_id
+            for recovery in workflow.recovery_paths
+            if recovery.from_step_id == task.current_step_id
+        )
+
+    def dictation_cues(
+        self, task: TaskSnapshot, language: LanguageCode
+    ) -> tuple[GuidanceInstruction, ...]:
+        """Project help for the current field without altering task state."""
+        if task.state is not TaskState.ACTIVE:
+            return ()
+        return render_step_dictation(self._get_task_workflow(task), task.current_step_id, language)
 
     def _get_task_workflow(self, task: TaskSnapshot) -> WorkflowDefinition:
         try:

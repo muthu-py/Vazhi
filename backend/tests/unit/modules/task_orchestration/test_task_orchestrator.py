@@ -317,12 +317,11 @@ def test_repeat_and_help_render_without_mutating_task(orchestrator: TaskOrchestr
     simplified = orchestrator.handle_control(task, 0, TaskControl.HELP, LanguageCode.TA_IN)
 
     assert repeated.task == task
-    assert (
-        repeated.guidance
-        == orchestrator.handle_control(task, 0, TaskControl.REPEAT, LanguageCode.EN_IN).guidance
-    )
+    assert repeated.guidance is not None
+    assert repeated.guidance.language is LanguageCode.TA_IN
     assert simplified.task == task
     assert simplified.guidance is not None
+    assert simplified.guidance.language is LanguageCode.TA_IN
     assert simplified.guidance.text
     assert task.last_guidance_request.variant is GuidanceVariant.STANDARD
     assert task.last_guidance_request.kind is GuidanceInstructionKind.ACTION

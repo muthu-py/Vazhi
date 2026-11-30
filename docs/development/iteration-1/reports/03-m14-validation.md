@@ -25,3 +25,5 @@
 - **Medium — FR-14.04 active-session retention remains unimplemented.** M14 currently supplies defaults and validation; there is no Session store or API projection in this work item. Keep M14 in validation until Session integration supplies this behavior, or obtain an approved scope change that moves FR-14.04 to that later integration item.
 
 No Critical or High findings were reported. The M14 defaults and validation meet their unit-test scope, but the entire P0 M14 work item is **not ready for acceptance** while FR-14.04 remains outstanding.
+
+**Subsequent integration and acceptance.** Owner-approved I1-DEV-04 allowed Item 10 to supply active-session preference storage. Independent backend validation verified FR-14.04 through the real Session API, including retained settings and session isolation. The owner replied “I approve” on 2026-11-30 to the explicit request to accept M14 following that evidence. [Decision register](../../../decisions/decision-register.md) · [Item 10 validation](10-session-and-rest-api-validation.md)

@@ -17,6 +17,10 @@
   },
   "recovery": {"standard": "Let's try again. {action}", "simplified": "Try again. {action}"},
   "clarification": {"standard": "What would you like help with?", "simplified": "What do you need help with?"},
+  "destination_question": {"standard": "Which place would you like to travel to?", "simplified": "Where do you want to go?"},
+  "goal_choice": {"standard": "Say ‘send email’ for Gmail or ‘public transport’ for Maps.", "simplified": "Say ‘send email’ or ‘public transport’."},
+  "step_confirmation": {"standard": "Have you completed the step shown above? Say yes only once you have checked.", "simplified": "Did you finish this step?"},
+  "unsupported_turn": {"standard": "I can guide you through sending an email in Gmail or finding public transport in Maps.", "simplified": "I can help with Gmail email or public transport in Maps."},
   "completion": {"standard": "You reported that this step is complete. Well done.", "simplified": "You reported this is complete. Well done."},
   "field_labels": {"recipient": "recipient", "subject": "subject", "message": "message", "destination": "destination", "origin": "starting location"},
   "dictation": {
